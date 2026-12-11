@@ -1,8 +1,8 @@
-# Task catalogue
+# Task catalog
 
 An episode is one complete, realistic usage scenario consisting of a sequence of continuous operations and one or more checkpoints.
 
-Episodes are either program episodes, which only contain program checks, or GUI episodes, which an evaluator model operates from user goals. Points are backend (program checks of product state, files and interfaces) or frontend (the evaluator's judgement of the visible result against the recorded reference screens).
+Episodes are either program episodes, which only contain program checks, or GUI episodes, which an agentic verifier operates from user goals. Points are backend (program checks of product state, files and interfaces) or frontend (the agentic verifier's judgment of the visible result against the recorded reference screens).
 
 ### Full-stack web apps (`fullstack-web-app`, 7 tasks)
 
@@ -61,7 +61,7 @@ Native desktop applications for audio, music, and image workflows, operated thro
 | [musicbrainzpicard](../tasks/desktop-media-app/musicbrainzpicard/) | MusicBrainz Picard 3.0.3 | Qt Widgets desktop GUI; remote commands; picard-cli; media/profile/session exchange | 48 (5 / 43) | 1,107 (1,015 / 92) |
 | [strawberry](../tasks/desktop-media-app/strawberry/) | Strawberry 1.2.31 | Qt 6 desktop GUI; MPRIS2; command line; media/playlist exchange | 75 (37 / 38) | 1,963 (1,865 / 98) |
 
-### Terminal apps (`terminal-tui-app`, 8 tasks)
+### Terminal TUI apps (`terminal-tui-app`, 8 tasks)
 
 Terminal programs driven in a pseudo-terminal, often with a command-line or file interface beside the TUI.
 

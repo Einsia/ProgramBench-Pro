@@ -1,11 +1,11 @@
 {
   "benchmark": "ProgramBench Pro",
   "benchmark_version": "1.0.0",
-  "paper_title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World Applications?",
+  "paper_title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
   "task_count": 37,
   "model_count": 11,
   "configuration_count": 21,
-  "submission_count": 777,
+  "evaluation_count": 777,
   "agent_time_budget_seconds": 28800,
   "score_unit": "percent",
   "overall_aggregation": "arithmetic mean of the 37 task episode pass rates",
@@ -201,7 +201,7 @@
     },
     {
       "model": "deepseek-v4.1-flash-1017",
-      "display_name": "DeepSeek V4.1 Flash",
+      "display_name": "DeepSeek-V4.1-Flash-1017",
       "effort": "max",
       "overall": 21.901291975347355,
       "categories": {
@@ -227,7 +227,7 @@
     },
     {
       "model": "doubao-seed-evolving",
-      "display_name": "Doubao Seed Evolving",
+      "display_name": "Doubao-Seed-Evolving-1105",
       "effort": "high",
       "overall": 17.229907188410685,
       "categories": {

@@ -1,6 +1,6 @@
 # Benchmark setup
 
-This page covers ProgramBench Pro's environment, evaluator, and result requirements. Follow the [Harbor documentation](https://harborframework.com/docs) for installation, agent configuration, model providers, and job execution. The paper uses Harbor 0.24.0. Run the commands below with Python 3.12 or newer; check `python3 --version` in the active shell, since Harbor can use a different Python installation from the system default.
+This page covers ProgramBench Pro's environment, frontend verifier, and result requirements. Follow the [Harbor documentation](https://harborframework.com/docs) for installation, agent configuration, model providers, and job execution. The paper uses Harbor 0.24.0. Run the commands below with Python 3.12 or newer; check `python3 --version` in the active shell, since Harbor can use a different Python installation from the system default.
 
 ## Resources and compatibility
 
@@ -11,8 +11,6 @@ This page covers ProgramBench Pro's environment, evaluator, and result requireme
 | Solving agent | 4 vCPUs, 16 GiB RAM, 20 GiB configured storage, 28,800 seconds per task |
 | Reference | Separate container during solving; for example, Gitea is capped at 2 CPUs / 8 GiB RAM. Inspect the task's `environment/docker-compose.yaml`. |
 | Verifier | Separate container with a task-specific time limit; 4 CPUs with 8 GiB RAM for 36 tasks and 12 GiB for BentoPDF. Each parallel lane adds another verifier. |
-| Disk | The tracked source tree is approximately 1.33 GB. Images, downloads, staged build contexts, candidate copies, and evidence need additional space. |
-| Evaluator | HTTPS Chat Completions endpoint supporting the task's observations, tool calls, and the selected reasoning parameters; browser/desktop tasks include image input |
 
 The eight-hour limit covers the solving phase. Building images and running the verifier take additional time. For example, Gitea's configured verifier timeout is 98,400 seconds. GPU hardware is needed only if you choose to host model inference yourself.
 
@@ -52,11 +50,9 @@ The build fetches downloads listed in `solution/SOURCE.json`, checks their SHA-2
 
 Task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296. Configure Harbor to use the matching installed version. Provider-side web search must be disabled: it executes outside the container and can bypass the offline task boundary. For strict runs, use a model endpoint that pins the selected model and rejects provider-side tools.
 
-Keep credentials, temporary directories, jobs, and evaluation artifacts outside the checkout. Preserve the source revision and image identities with reported results. System packages installed from apt can change between builds even when the base image digest is fixed.
+## Frontend verifier
 
-## Frontend evaluator
-
-The evaluator is separate from the solving model. It judges frontend checkpoints while the candidate runs in an offline container. A host-side bridge holds the evaluator credential and relays requests through a private directory; the candidate cannot access that credential, hidden tests, or evaluator logs.
+The agentic verifier for frontend checkpoints is separate from the solving model. It judges frontend checkpoints while the candidate runs in an offline container. A host-side bridge holds the verifier credential and relays requests through a private directory; the candidate cannot access that credential, hidden tests, or verifier logs.
 
 Choose one of the two existing integrations:
 
@@ -67,15 +63,15 @@ For the default verifier, use the `TASK_DIR` and `RUN_DIR` from the build exampl
 
 ```bash
 umask 077
-KEY_FILE="$RUN_DIR/evaluator.key"
-read -r -s -p "Evaluator API key: " evaluator_key
+KEY_FILE="$RUN_DIR/verifier.key"
+read -r -s -p "Frontend verifier API key: " verifier_key
 printf '\n'
-printf '%s\n' "$evaluator_key" > "$KEY_FILE"
-unset evaluator_key
+printf '%s\n' "$verifier_key" > "$KEY_FILE"
+unset verifier_key
 chmod 600 "$KEY_FILE"
-read -r -p "Evaluator HTTPS base URL (include /v1 if needed): " EVAL_BASE_URL
+read -r -p "Frontend verifier HTTPS base URL (include /v1 if needed): " EVAL_BASE_URL
 MODEL_RPC_DIR="$RUN_DIR/model-rpc"
-printf 'Evaluator bridge directory: %s\n' "$MODEL_RPC_DIR"
+printf 'Frontend verifier bridge directory: %s\n' "$MODEL_RPC_DIR"
 ```
 
 Start the bridge in a terminal that remains open during the assessment:
@@ -90,10 +86,10 @@ python3 "$TASK_DIR/tests/evaluation/bridge.py" \
 The bridge first checks the endpoint and real checkpoint tool schemas. It writes `config.json` in the spool directory only after the check succeeds. In the shell launching the assessment, enter the absolute bridge directory printed above. For micro:
 
 ```bash
-read -r -p "Absolute evaluator bridge directory: " MODEL_RPC_DIR
+read -r -p "Absolute frontend verifier bridge directory: " MODEL_RPC_DIR
 if [[ "$MODEL_RPC_DIR" == /* && -f "$MODEL_RPC_DIR/config.json" ]]; then
   export MICRO_MODEL_RPC_STORAGE="$MODEL_RPC_DIR"
-  echo 'Evaluator bridge is ready.'
+  echo 'Frontend verifier bridge is ready.'
 else
   unset MICRO_MODEL_RPC_STORAGE
   echo 'Bridge is not ready. Check the directory and bridge log before continuing.' >&2
@@ -101,21 +97,21 @@ else
 fi
 ```
 
-Launch the assessment only after this reports that the bridge is ready. For other tasks, replace `MICRO` with the task name in uppercase, keeping only letters and digits: for example `GITEA_MODEL_RPC_STORAGE` or `MUSICBRAINZPICARD_MODEL_RPC_STORAGE`. Each assessment needs its own bridge process and fresh directory. Stop its bridge after the assessment finishes. Concurrent tasks or repeated attempts must not share a spool.
+Launch the assessment only after this reports that the bridge is ready. For other tasks, replace `MICRO` with the task name in uppercase, keeping only letters and digits: for example `GITEA_MODEL_RPC_STORAGE` or `MUSICBRAINZPICARD_MODEL_RPC_STORAGE`. Each assessment needs its own bridge process and fresh directory. Stop its bridge after the assessment finishes. Concurrent tasks or separate runs must not share a spool.
 
-The bridge appends `/chat/completions` to `EVAL_BASE_URL`. It requires HTTPS and rejects credentials, query strings, and fragments in the URL. `openai-chat` sends `reasoning_effort` and `max_completion_tokens`. The alternative `deepseek-chat` dialect also sends `thinking` and carries `reasoning_content` between turns. Endpoint compatibility for the evaluator does not establish compatibility with the solving agent's API.
+The bridge appends `/chat/completions` to `EVAL_BASE_URL`. It requires HTTPS and rejects credentials, query strings, and fragments in the URL. `openai-chat` sends `reasoning_effort` and `max_completion_tokens`.
 
-Use `kimi-k3` / `high` for the paper's evaluator configuration. Changing the evaluator can change scores; report its model, effort, and protocol. The bridge exits after 172,800 idle seconds by default. Increase `--idle-timeout` if the gap before its first request, including solving and preceding program episodes, could exceed that limit.
+Use `kimi-k3` / `high` for the paper's frontend verifier configuration. Changing the frontend verifier can change scores; report its model, effort, and protocol. The bridge exits after 172,800 idle seconds by default. Increase `--idle-timeout` if the gap before its first request, including solving and preceding program episodes, could exceed that limit.
 
 ## Aggregate results
 
-The task scorer reports `episode_passed`, `episode_total`, `episode_rate`, and a six-decimal `reward` in `verifier/summary.json`. The overall score is 100 times the mean of the 37 task episode pass rates. Averaging all checkpoints or averaging the five category means gives a different metric.
+The task scorer reports `episode_passed`, `episode_total`, `episode_rate`, and a six-decimal `reward` in `verifier/summary.json`. The overall score is 100 times the mean of the 37 task episode pass rates.
 
-Before reporting a full benchmark score, require exactly one selected, complete, valid comparison per task under the same experimental configuration. Keep oracle checks, different solver configurations, and repeated attempts separate. Record the task revision, images, solver/harness, effort, time/resource limits, and evaluator settings.
+Before reporting a full benchmark score, require exactly one complete, valid evaluation per task under the same experimental configuration. Keep oracle checks, different solver configurations, and separate runs apart. Record the task revision, images, solver/harness, effort, time/resource limits, and frontend verifier settings.
 
-Check `full_suite`, `diagnostic`, `infrastructure_error`, and `reward` in each summary. Diagnostic subsets and infrastructure failures have no formal reward. Harbor's job mean can treat missing rewards as zero; it is not a substitute for validating all 37 task results. Recover interrupted comparisons before aggregation, preserving valid complete episodes including genuine failures. See [recovery rules](../tools/README.md#resume).
+Check `full_suite`, `diagnostic`, `infrastructure_error`, and `reward` in each summary. Diagnostic subsets and infrastructure failures have no formal task score (`reward` is `null`). Harbor's job mean can treat missing rewards as zero; it is not a substitute for validating all 37 task results.
 
-For a directory containing one selected result per task in the standard `verifier/summary.json` layout, the following command validates coverage and calculates the score. It refuses duplicates and incomplete runs; it does not infer the model identity or choose among repeated attempts.
+For a directory containing one complete result per task in the standard `verifier/summary.json` layout, the following command validates coverage and calculates the score. It refuses duplicates and incomplete runs; it does not infer the model identity or choose among multiple runs.
 
 ```bash
 python3 - "$RUN_DIR" <<'PY'
@@ -155,20 +151,10 @@ for path in sorted(Path(sys.argv[1]).rglob('verifier/summary.json')):
 missing = expected.keys() - scores.keys()
 if missing:
     raise SystemExit('Missing valid tasks: ' + ', '.join(sorted(missing)))
-print(f'ProgramBench Pro: {100 * sum(scores.values()) / 37:.1f}% (37/37 tasks)')
+print(f'ProgramBench Pro: {100 * sum(scores.values()) / 37:.1f} (37/37 tasks)')
 PY
 ```
 
-The command uses the unrounded episode ratio. If aggregating the serialized six-decimal rewards instead, document that choice. Saved candidates can also be evaluated independently with [the parallel comparison runner](../tools/README.md).
-
-## Common problems
-
-| Symptom | What to check |
-| --- | --- |
-| Reference never becomes healthy | Landlock support inside Docker, task image tags, and reference container logs |
-| Bridge preflight fails | HTTPS base URL, raw key file with mode 0600, evaluator model ID, tools, and protocol-specific reasoning fields |
-| `compare needs an externally started model bridge` | The private bridge has become ready and its directory is mounted through the correct task-specific environment variable |
-| `network_mode='no-network' is not supported` shortly after launch | Harbor's isolation probe can time out on a busy host; inspect the probe before retrying |
-| `infrastructure_error` or missing reward | Inspect verifier and bridge logs; recover the comparison before aggregation |
+The command uses the unrounded episode ratio. If aggregating the serialized six-decimal `reward` values instead, document that choice. Saved candidates can also be evaluated independently with [the parallel comparison runner](../tools/README.md).
 
 [Back to the README](../README.md)

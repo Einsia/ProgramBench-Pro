@@ -7,16 +7,16 @@ more independent verifier containers using the task's security,
 shared-memory and process-limit settings. Each container runs its assigned
 episodes serially through the `tests/test.sh` entry point. An episode
 is never split across containers. Its candidate copy, application state,
-temporary files, exchange directories and evaluator bridge are private.
+temporary files, exchange directories and frontend verifier bridge are private.
 
-The host needs Python 3.11+, Docker and Docker Compose v2. Build the verifier
+The host needs Python 3.12+, Docker and Docker Compose v2. Build the verifier
 image first using the task's build instructions. The runner pins its image ID;
 it does not build images, run a solving agent or mount the Docker socket/model
 credential inside a verifier. Generated files belong outside the checkout and
 task source directory, in an artifact directory chosen for your environment.
 
 Set `RUN_DIR`, `CANDIDATE_DIR`, `KEY_FILE` and `EVAL_BASE_URL` to your own external
-run directory, saved submission, credential file and evaluator endpoint. The
+run directory, saved submission, credential file and frontend verifier endpoint. The
 example uses the published frozen bundle in the task's `tests/data`.
 
 ```sh
@@ -56,13 +56,13 @@ compare the full suite. Repeating `--episode ID` selects a diagnostic subset:
 --episode resize --episode gui-resize
 ```
 
-Diagnostic runs never emit a formal task reward, even when all selected
+Diagnostic runs never emit a formal task score (`reward` is `null`), even when all selected
 episodes pass. Complete full runs aggregate assertion counts using the task's
 own scorer: fully passed episodes divided by all episodes, with equal weight
 per episode. An episode passes only when every point
-passes. Channel ratios remain diagnostics. Lane rewards are never averaged.
+passes. Channel ratios remain diagnostics. Lane scores are never averaged.
 Missing or infrastructure-interrupted episodes
-invalidate the run and suppress reward. Exit codes match the serial runner:
+invalidate the run and suppress `reward`. Exit codes match the serial runner:
 0 = all selected assertions pass, 1 = complete with genuine failures,
 2 = infrastructure/configuration/incomplete execution.
 
@@ -80,7 +80,7 @@ without modifying it.
 Use a fresh `--out`, the same logical inputs and selection, and
 `--resume-from "$RUN_DIR/compare-01"`. Parallelism may change, for example
 from 4 to 2. The candidate, test/runtime sources, frozen bundle, image ID,
-evaluator configuration, container policy and coordinator version must match.
+frontend verifier configuration, container policy and coordinator version must match.
 The worker allocation and scheduling hints are deliberately not part of this
 identity. `--timings "$PREVIOUS_VERIFIER_DIR"` can supply historic episode durations
 for more even allocation; it never supplies verdicts.
@@ -89,16 +89,9 @@ Resume refuses a still-running source coordinator or verifier. It retains both
 complete passes and complete genuine failures. It only reruns episodes without
 a complete valid result, not individual checkpoints. Recorded evidence hashes
 are verified before reuse. A killed coordinator can also recover completed
-episode outputs from its saved lane plans. Copies and original attempts remain
+episode outputs from its saved lane plans. Copies and original recovery attempts remain
 separate. Results from different input identities cannot be combined, and the
-runner does not select the best result across attempts.
-
-SIGINT/SIGTERM stops only this invocation's containers and preserves outputs.
-An abrupt host kill can leave containers alive: stop the exact names recorded in
-`lanes/*/plan.json` before resume. No global prune or unrelated process cleanup
-is performed. `lanes/*/cleanup.json` records container removal. The runner keeps
-input snapshots, lane evidence and working directories for diagnosis; clean up
-those task-owned artifacts only after their results have been accepted.
+runner does not pick the best result across recovery attempts.
 
 ## Harbor integration
 

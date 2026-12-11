@@ -1,6 +1,6 @@
 # A program-only oracle smoke test
 
-These commands target the micro task. Run them from the repository root on a Linux x86_64 Docker host with the documented build dependencies. They exercise source fetching, all four images, standard-answer installation, and one deterministic episode. They do not run a solving agent or call an evaluator API. A diagnostic subset intentionally produces no formal benchmark reward.
+These commands target the micro task. Run them from the repository root on a Linux x86_64 Docker host with the documented build dependencies. They exercise source fetching, all four images, standard-answer installation, and one deterministic episode. They do not run a solving agent or call a frontend verifier API. A diagnostic subset intentionally produces no formal task score (`reward` is `null`).
 
 First check the actual Landlock ABI on the Docker host. A kernel version check is insufficient:
 
@@ -63,6 +63,6 @@ print('Program-only oracle smoke passed; 4/4 assertions, no model calls.')
 PY
 ```
 
-Expected acceptance on a supported host is a passed episode, 4/4 backend assertions, zero model calls and no formal reward. A successful build alone does not establish that the reference application can run. Stop if either Landlock check fails.
+Expected acceptance on a supported host is a passed episode, 4/4 backend assertions, zero model calls and no formal task score (`reward` is `null`). A successful build alone does not establish that the reference application can run. Stop if either Landlock check fails.
 
 [Back to the run guide](running.md)

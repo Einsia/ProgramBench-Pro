@@ -2,7 +2,7 @@
 
 # ProgramBench Pro
 
-**Can coding agents rebuild real-world applications from black-box observation?**
+**Can Coding Agents Rebuild Real-World GUI Applications?**
 
 37 applications · 5 categories · 8 hours per task
 
@@ -30,7 +30,7 @@ The tasks span five software categories across different interaction surfaces an
 | Desktop media | 7 | Audacity, darktable, MuseScore Studio | Media workflows, processing, and file conversion |
 | Terminal TUI | 8 | lazygit, micro, VisiData | Keyboard interaction, terminal state, CLI behavior, and files |
 
-See the [complete task catalogue](docs/tasks.md) for pinned reference versions, interfaces, and episode counts.
+See the [complete task catalog](docs/tasks.md) for pinned reference versions, interfaces, and episode counts.
 
 ## How it is graded
 
@@ -42,17 +42,17 @@ An **episode** is one complete usage scenario, starting from a clean application
 | Backend | Deterministic scripts check APIs, CLI output, clipboard contents, files, and application state against frozen reference results. |
 
 ```text
-Task reward = fully passed episodes / total episodes
-Benchmark score = 100 × mean(task reward across all 37 tasks)
+Task score = fully passed episodes / total episodes
+Benchmark score = 100 × mean(task score across all 37 tasks)
 ```
 
 ## Results
 
-The paper evaluates **11 models at 21 model–effort configurations**, with one selected submission per task and configuration: **777 submissions** in total. The best overall score is **69.1%**.
+The paper evaluates **11 models at 21 model–effort configurations** on all 37 tasks, yielding **777 task-level evaluations**. The best overall score is **69.1**.
 
 ![ProgramBench Pro leaderboard: overall scores for the best tested configuration of each of 11 models, ranked from highest to lowest.](assets/results.png)
 
-The figure selects each model's best **overall** configuration. See [all 21 configurations](docs/paper-results.md) and the [aggregate results in JSON](results/paper-results.json) for the paper's reported results.
+The figure shows each model's best **overall** configuration. See [all 21 configurations](docs/paper-results.md) and the [aggregate results in JSON](results/paper-results.json) for the paper's reported results.
 
 ## Running it
 
@@ -74,7 +74,7 @@ bash "$TASK_DIR/environment/build.sh"
 
 This builds and checks the task's base, agent, reference, and verifier images. The [program-only smoke test](docs/smoke-test.md) checks one reference episode without model API calls. Keep run outputs, temporary files, and credentials outside the checkout.
 
-**Configure the frontend evaluator.** Verification uses a separate model through a host-side bridge because verifier containers are offline. Set its endpoint and credential, and connect a private bridge directory to each assessment as described in [benchmark setup](docs/running.md#frontend-evaluator). The paper uses `kimi-k3` at `high` effort. The task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296.
+**Configure the frontend verifier.** Verification uses a separate model through a host-side bridge because verifier containers are offline. Set its endpoint and credential, and connect a private bridge directory to each assessment as described in [benchmark setup](docs/running.md#frontend-verifier). The paper uses `kimi-k3` at `high` effort. The task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296.
 
 ## Repository layout
 
