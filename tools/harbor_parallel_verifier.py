@@ -45,7 +45,7 @@ def valid_reward(directory):
 class ParallelVerifier(Verifier):
     def __init__(self, *args, task_root, image, api_key_file, base_url,
                  parallelism=2, model='kimi-k3', effort='high', protocol='openai-chat',
-                 admission_file=None, event_log=None, max_attempts=4, data_reserve_gib=100, **kwargs):
+                 admission_file=None, event_log=None, max_attempts=4, data_reserve_gib=0, **kwargs):
         super().__init__(*args, **kwargs)
         self.task_root = Path(task_root).resolve()
         self.image, self.api_key_file, self.base_url = image, Path(api_key_file), base_url

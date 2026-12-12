@@ -98,7 +98,8 @@ runner does not pick the best result across recovery attempts.
 With Harbor 0.24.0 installed, add this repository's `tools/` to `PYTHONPATH` and
 use `harbor_parallel_verifier:ParallelVerifier` as the verifier `import_path`.
 Its kwargs are `task_root`, `image`, `api_key_file`, `base_url`, and
-`parallelism` (1, 2 or 4). Model defaults remain `kimi-k3/high/openai-chat`.
+`parallelism` (1, 2 or 4), plus optional `data_reserve_gib` (default `0`,
+disabled). Model defaults remain `kimi-k3/high/openai-chat`.
 It reads Harbor's collected `artifacts/app/solution`, keeps the original Harbor
 verification deadline across recovery attempts, and returns the full episode
 score through Harbor's `VerifierResult`.

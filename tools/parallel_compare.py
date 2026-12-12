@@ -317,7 +317,7 @@ class Coordinator:
             if gui:
                 bridge_cmd = [sys.executable, '-B', str(self.out/'engine/evaluation/bridge.py'),
                               '--spool', str(spool), '--api-key-file', str(self.args.api_key_file.resolve()),
-                              '--base-url', self.args.base_url, '--model', self.args.model,
+                              '--base-url', self.evaluator['base_url'], '--model', self.args.model,
                               '--effort', self.args.effort, '--protocol', self.args.protocol,
                               '--max-calls', str(self.args.max_calls), '--max-tokens', str(self.args.max_tokens),
                               '--concurrency', '1']
@@ -351,10 +351,10 @@ class Coordinator:
                 proc = subprocess.Popen(argv, stdout=log, stderr=subprocess.STDOUT)
                 while proc.poll() is None:
                     if STOP.wait(.5):
-                        # SIGTERM lets the serial runner retain already finished
-                        # episodes; remaining work stays invalid until resume.
-                        finished = [w for w in assigned if parent_finished(path/'output', w)
-                                    and completed(path/'output/episodes'/w, self.episodes[w])]
+                        # Record episodes that already had a serial-parent receipt before
+                        # stopping; root-private runtime logs are exported and hash-checked
+                        # after the container exits.
+                        finished = [w for w in assigned if parent_finished(path/'output', w)]
                         write(path/'interrupted.json', {'finished_before_stop': finished, 'time': time.time()})
                         subprocess.run(['docker', 'stop', '-t', '35', name], stdout=log, stderr=subprocess.STDOUT)
                         break

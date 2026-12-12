@@ -1,10 +1,11 @@
 """Chat Completions transport of the host bridge.
 
-The deepseek-chat dialect is OpenAI chat completions with tools plus thinking: every request carries
-"thinking": {"type": "enabled"} and "reasoning_effort", and each assistant turn's reasoning_content is sent back
-upstream. The tasks were validated with Kimi K3 (effort high) through such an endpoint.
-The openai-chat protocol sends standard Chat Completions fields, including
+The default openai-chat protocol sends standard Chat Completions fields, including
 reasoning_effort and max_completion_tokens, without thinking or reasoning_content.
+The paper evaluations use Kimi K3 (effort high) with this protocol.
+The optional deepseek-chat dialect is OpenAI chat completions with tools plus thinking: every request carries
+"thinking": {"type": "enabled"} and "reasoning_effort", and each assistant turn's reasoning_content is sent back
+upstream.
 
 The model, effort and endpoint are bridge configuration, not part of a frozen bundle. Credentials never
 enter observations or logs.
