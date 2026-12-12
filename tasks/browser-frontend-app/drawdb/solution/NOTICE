@@ -6,6 +6,8 @@ What is distributed here
 drawdb-1.8.2-dist.tar.gz is the static build of drawDB 1.8.2 exactly as the
 release image ghcr.io/drawdb-io/drawdb:v1.8.2 ships it: the image layer that
 holds /usr/share/nginx/html (sha256 d75037aa1890aa74545341ba64396f618c1fab42641109d31843986c16e618a1).
+It is fetched and SHA-256 verified directly from ghcr.io at build time by
+environment/fetch.py (via tools/fetch_assets.py) rather than committed in Git.
 drawDB's own release workflow (.github/workflows/docker.yml) builds that image
 from the tag v1.8.2 (annotated "Release v1.8.2").
 

@@ -181,8 +181,7 @@ unavailable.
 Wall-clock limit per episode, model waiting excluded: program episodes
 max(900 s, 5 × recorded reference duration); GUI episodes budget seconds +
 max(600 s, 5 × recorded duration). Recorded durations are in the frozen bundle.
-A task's `[verifier].timeout_sec` is at least 1.1 × the sum of these limits
-(plus start-up allowance) and at least 86,400 s.
+Each task configures `[verifier].timeout_sec = 86400` (24 hours).
 
 ## Record, compare and frozen data
 

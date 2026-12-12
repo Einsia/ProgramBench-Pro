@@ -6,11 +6,10 @@
 
 37 applications · 5 categories · 8 hours per task
 
-<!-- TODO: add the paper PDF, project page, and Hugging Face dataset URLs when available. -->
-![Paper: TODO](https://img.shields.io/badge/Paper-TODO-B31B1B?style=flat-square)
-![Project Page: TODO](https://img.shields.io/badge/Project%20Page-TODO-2D618C?style=flat-square)
+![Paper: Soon](https://img.shields.io/badge/Paper-Soon-B31B1B?style=flat-square)
+[![Project Page: Website](https://img.shields.io/badge/Project%20Page-Website-2D618C?style=flat-square)](https://lab.einsia.ai/programbench-pro/)
 [![GitHub: Code](https://img.shields.io/badge/GitHub-Code-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Einsia/ProgramBench-Pro)
-![Hugging Face: TODO](https://img.shields.io/badge/Hugging%20Face-TODO-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E)
+[![Hugging Face: Assets](https://img.shields.io/badge/Hugging%20Face-Assets-FFD21E?style=flat-square&logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/Einsia/ProgramBench-Pro)
 
 </div>
 
@@ -72,26 +71,27 @@ export TMPDIR="$RUN_DIR/tmp" PYTHONDONTWRITEBYTECODE=1
 bash "$TASK_DIR/environment/build.sh"
 ```
 
-This builds and checks the task's base, agent, reference, and verifier images. The [program-only smoke test](docs/smoke-test.md) checks one reference episode without model API calls. Keep run outputs, temporary files, and credentials outside the checkout.
+This automatically fetches and SHA-256 verifies the task's frozen reference bundle and any externalized runtime assets from [Hugging Face](https://huggingface.co/datasets/Einsia/ProgramBench-Pro) (set `HF_ENDPOINT` to use a mirror, or run `python3 tools/fetch_assets.py --all` to prefetch all 37 tasks), then builds and checks the task's base, agent, reference, and verifier images. The [program-only smoke test](docs/smoke-test.md) checks one reference episode without model API calls. Keep run outputs, temporary files, and credentials outside the checkout.
 
 **Configure the frontend verifier.** Verification uses a separate model through a host-side bridge because verifier containers are offline. Set its endpoint and credential, and connect a private bridge directory to each assessment as described in [benchmark setup](docs/running.md#frontend-verifier). The paper uses `kimi-k3` at `high` effort. The task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296.
 
 ## Repository layout
 
 ```text
+assets-manifest.json   SHA-256 index for externalized Hugging Face and OCI assets
 tasks/<category>/<task>/
-  task.toml       Harbor configuration and resource limits
-  instruction.md Agent-facing task and delivery contract
-  environment/   Build scripts, images, and black-box runtime
-  solution/      Reference installation and third-party notices
-  tests/         Episode definitions, verifier, and frozen reference data
-tools/           Shared scoring and parallel verification
+  task.toml            Harbor configuration and resource limits
+  instruction.md       Agent-facing task and delivery contract
+  environment/         Build scripts, images, and black-box runtime
+  solution/            Reference installation and third-party notices
+  tests/               Episode definitions and verifier (tests/data/ fetched on build)
+tools/                 Asset fetcher, shared scoring, and parallel verification
 ```
 
 ## License
 
-The benchmark's own code and documentation are released under [Apache-2.0](LICENSE). Reference applications, dependencies, and other third-party material retain their own licenses. Each task records these in `solution/LICENSE`, `solution/NOTICE`, `solution/LICENSES/` where present, and `solution/SOURCE.json`.
+The benchmark's own code and documentation are released under [Apache-2.0](LICENSE). Reference applications, dependencies, and other third-party material retain their own licenses. Each task records these in `solution/LICENSE`, `solution/NOTICE`, `solution/LICENSES/` where present, and `solution/SOURCE.json`. Externalized frozen reference bundles, offline runtime archives, and corresponding Copyleft source archives are hosted on [Hugging Face](https://huggingface.co/datasets/Einsia/ProgramBench-Pro) with full component attributions in `LICENSING.md`.
 
 ## Citation
 
-TODO
+Coming soon.

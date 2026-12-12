@@ -1,6 +1,9 @@
 Audacity 2.4.2 runtime: licence and corresponding source
 
-audacity-runtime-2.4.2.tar.gz in this directory redistributes files of the
+audacity-runtime-2.4.2.tar.gz (hosted under runtime-bundles/audacity/ in
+https://huggingface.co/datasets/Einsia/ProgramBench-Pro and fetched and
+SHA-256 verified at build time by environment/fetch.py via
+tools/fetch_assets.py; not committed in Git) redistributes files of the
 Ubuntu 22.04 (Jammy) binary packages audacity 2.4.2~dfsg0-5 (amd64) and
 audacity-data 2.4.2~dfsg0-5 (all), re-rooted as bin/, lib/audacity/ and
 share/: the audacity executable, the mod-script-pipe module,
@@ -20,7 +23,10 @@ files (the launcher launch.py, start.sh and solve.sh) are not part of
 Audacity.
 
 Corresponding source is the Debian/Ubuntu source package audacity
-2.4.2~dfsg0-5, from http://archive.ubuntu.com/ubuntu/pool/universe/a/audacity/
+2.4.2~dfsg0-5, hosted alongside the runtime bundle under
+corresponding-sources/audacity/ in
+https://huggingface.co/datasets/Einsia/ProgramBench-Pro, and also available
+from http://archive.ubuntu.com/ubuntu/pool/universe/a/audacity/
 or https://snapshot.debian.org/package/audacity/2.4.2~dfsg0-5/:
 
   audacity_2.4.2~dfsg0-5.dsc

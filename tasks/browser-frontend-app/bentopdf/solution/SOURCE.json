@@ -22,32 +22,11 @@
   ],
   "bundled": [
     {
-      "file": "bentopdf-2.8.10-offline.zip.chunk001",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk002",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk003",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk004",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk005",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk006",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
-    },
-    {
-      "file": "bentopdf-2.8.10-offline.zip.chunk007",
-      "built_from": "Part of the exact offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Concatenate .chunk files in lexical order during installation."
+      "file": "bentopdf-2.8.10-offline.zip",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/bentopdf/bentopdf-2.8.10-offline.zip",
+      "sha256": "e1109e60b0e3437c34aba6e12fd6d50ec03dc60955e97225d952a91b927aaa24",
+      "built_from": "Offline ZIP built from BentoPDF v2.8.10 using the documented Simple and local-resource configuration in NOTICE. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git."
     }
   ],
   "modifications": "Product assets are unchanged. The static server and runtime apply the serving and navigation policies described in configuration.",
@@ -193,18 +172,10 @@
       "url": "https://github.com/alam00000/bentopdf/releases/download/v2.8.10/dist-simple-2.8.10.zip",
       "sha256": "c8b59b2572c522ffc06fdfa5f76cb926cc84ef077dd025e15074de7abf0f7777"
     },
-    "archive_assembly": {
-      "file": "bentopdf-2.8.10-offline.zip",
-      "parts": [
-        "bentopdf-2.8.10-offline.zip.chunk001",
-        "bentopdf-2.8.10-offline.zip.chunk002",
-        "bentopdf-2.8.10-offline.zip.chunk003",
-        "bentopdf-2.8.10-offline.zip.chunk004",
-        "bentopdf-2.8.10-offline.zip.chunk005",
-        "bentopdf-2.8.10-offline.zip.chunk006",
-        "bentopdf-2.8.10-offline.zip.chunk007"
-      ]
+    "corresponding_source_mirror": {
+      "dataset": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "directory": "corresponding-sources/bentopdf/"
     },
-    "source_availability": "environment/fetch.py downloads the complete BentoPDF release source and PDF viewer source using the URLs and SHA-256 hashes above. solution/solve.sh retains both archives under /app/solution in the final reference image. Dependency versions and source repositories are in LICENSES/dependencies.json; processing source retrieval instructions are in LICENSES/processing/."
+    "source_availability": "environment/fetch.py downloads the complete BentoPDF release source and PDF viewer source using the URLs and SHA-256 hashes above, and matching corresponding source archives (including coherentpdf 2.5.5) are also hosted alongside the offline runtime bundle under corresponding-sources/bentopdf/ in Einsia/ProgramBench-Pro on Hugging Face. solution/solve.sh retains both archives under /app/solution in the final reference image. Dependency versions and source repositories are in LICENSES/dependencies.json; processing source retrieval instructions are in LICENSES/processing/."
   }
 }

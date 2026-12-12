@@ -6,12 +6,19 @@ the complete GPL version 2 and LICENSES/gpl-3.0.txt contains GPL version 3.
 LICENSES/gnumeric.txt and LICENSES/goffice.txt preserve the upstream dual-license
 notices; their COPYING-gpl2 and COPYING-gpl3 references correspond to those texts.
 
-Corresponding source is available from the official release URLs:
+Corresponding source is hosted alongside the runtime bundle under
+corresponding-sources/gnumeric/ in
+https://huggingface.co/datasets/Einsia/ProgramBench-Pro, and is also available
+from the official release URLs:
 https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz
 https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz
 SOURCE.json records the exact versions and SHA-256 digests. The build fetches
-these archives; local verified copies are reusable. The bundled native runtime
-archive is retained separately. Product calculation and document code is unchanged.
+these archives; local verified copies are reusable. The prebuilt native runtime
+archive (gnumeric-runtime-1.12.62.tar.xz) is hosted under
+runtime-bundles/gnumeric/ in https://huggingface.co/datasets/Einsia/ProgramBench-Pro
+and fetched and SHA-256 verified at build time by environment/fetch.py (via
+tools/fetch_assets.py); it is not committed in Git. Product calculation and
+document code is unchanged.
 
 Building corresponding source
 

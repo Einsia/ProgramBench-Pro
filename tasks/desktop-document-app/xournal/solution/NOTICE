@@ -27,16 +27,23 @@ as 938bdb8d), available as
 The task is not affiliated with or endorsed by the Xournal++ team; "Xournal++"
 names the reference product only.
 
-runtime-libraries.tar.gz supplies the unmodified Ubuntu 24.04 shared libraries
-needed by the reference installation that are absent from the agent image. It also
-contains their associated data and copyright/license notices. LIBRARIES.json
+runtime-libraries.tar.gz is hosted under runtime-bundles/xournal/ in
+https://huggingface.co/datasets/Einsia/ProgramBench-Pro and fetched and
+SHA-256 verified at build time by environment/fetch.py (via
+tools/fetch_assets.py); it is not committed in Git. It supplies the unmodified
+Ubuntu 24.04 shared libraries needed by the reference installation that are
+absent from the agent image, along with their associated data and
+copyright/license notices. Complete corresponding Ubuntu source archives for
+all included libraries are hosted alongside the runtime bundle under
+corresponding-sources/xournal/ in the same Hugging Face dataset. LIBRARIES.json
 lists every included file and checksum, the exact Ubuntu binary and source
 package versions, and the corresponding source-package pages. Obtain those
-source packages from the linked Ubuntu source publications (including the
-original upstream archive and Debian/Ubuntu patch archive). With Ubuntu noble
-deb-src repositories enabled, `apt-get source SOURCE_PACKAGE=SOURCE_VERSION`
-retrieves that exact corresponding source. This library bundle is part of the
-reference installation only; it is not installed in the agent image.
+source packages from the Hugging Face archive above or the linked Ubuntu source
+publications (including the original upstream archive and Debian/Ubuntu patch
+archive). With Ubuntu noble deb-src repositories enabled, `apt-get source
+SOURCE_PACKAGE=SOURCE_VERSION` also retrieves that exact corresponding source.
+This library bundle is part of the reference installation only; it is not
+installed in the agent image.
 
 Component notices are collected in LICENSES/. Upstream copyright and license text are retained; local launch and isolation scripts are described above. The official release archive is fetched and checksum-verified at build time; SOURCE.json records its exact URL and version.
 

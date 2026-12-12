@@ -23,7 +23,7 @@
   "bundled": [
     {
       "file": "mealie-3.29.0-runtime.tar.xz",
-      "built_from": "Extracted without application changes from the official linux/amd64 image ghcr.io/mealie-recipes/mealie:v3.29.0@sha256:78eb28b8776d0bad40c5e605c72b3f4f5976793e491558c7dcbdfc04c835d4bc; includes Mealie, its frontend, Python 3.14, Python dependencies with the native libraries bundled in their binary wheels (among them libheif, libde265 and x265 in pillow_heif, and libpq, OpenSSL, OpenLDAP, Cyrus SASL, MIT Kerberos, com_err, keyutils, libselinux, PCRE and libxcrypt in psycopg2-binary; all listed in NOTICE), NLTK data and required shared libraries, relocated under mealie/."
+      "built_from": "Extracted at build time by environment/fetch.py (via tools/fetch_assets.py) without application changes from the official linux/amd64 image ghcr.io/mealie-recipes/mealie:v3.29.0@sha256:78eb28b8776d0bad40c5e605c72b3f4f5976793e491558c7dcbdfc04c835d4bc (not committed in Git); includes Mealie, its frontend, Python 3.14, Python dependencies with the native libraries bundled in their binary wheels (among them libheif, libde265 and x265 in pillow_heif, and libpq, OpenSSL, OpenLDAP, Cyrus SASL, MIT Kerberos, com_err, keyutils, libselinux, PCRE and libxcrypt in psycopg2-binary; all listed in NOTICE), NLTK data and required shared libraries, relocated under mealie/."
     }
   ],
   "modifications": "Application and frontend unchanged. The runtime layout is relocated; start.sh sets documented configuration.",
@@ -34,13 +34,10 @@
     "license_url": "https://raw.githubusercontent.com/mealie-recipes/mealie/v3.29.0/LICENSE",
     "image": "ghcr.io/mealie-recipes/mealie:v3.29.0",
     "image_digest": "sha256:78eb28b8776d0bad40c5e605c72b3f4f5976793e491558c7dcbdfc04c835d4bc",
+    "image_manifest": "sha256:243e33ea66e71b2094cb1f9c9167af24452405a33fc899a1dc7359dc210506f8",
     "platform": "linux/amd64",
-    "bundled_sha256": {
-      "mealie-3.29.0-runtime.tar.xz": "3deb674b47bab404cd96905804af54a22b1e53724e5e3851a87cd6830970402b"
-    },
-    "bundled_size_bytes": {
-      "mealie-3.29.0-runtime.tar.xz": 102195092
-    },
+    "runtime_file_count": 20732,
+    "runtime_content_sha256": "7966ea5acc603242a98862e3836c7bbbf2cb25472d8a49133d3a66fa7375a5cd",
     "corresponding_source": "The build downloads and SHA-256 verifies mealie-3.29.0-source.tar.gz and libxcrypt-4.5.2.tar.xz from downloads; both archives are retained in the reference image at /solution/. They are not bundled in the Git checkout.",
     "libxcrypt": {
       "version": "4.5.2",

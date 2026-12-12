@@ -18,7 +18,10 @@
   "bundled": [
     {
       "file": "runtime-libraries.tar.gz",
-      "built_from": "Unmodified files extracted from the exact Ubuntu 24.04 amd64 binary packages in LIBRARIES.json and repacked with their data and copyright notices. LIBRARIES.json identifies each binary/source package and build input."
+      "built_from": "Unmodified files extracted from the exact Ubuntu 24.04 amd64 binary packages in LIBRARIES.json and repacked with their data and copyright notices. LIBRARIES.json identifies each binary/source package and build input. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git.",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/xournal/runtime-libraries.tar.gz",
+      "sha256": "81da2382e6d5a0543903150204accd173033071b78f046f00d2afa9eb2d93b37"
     }
   ],
   "modifications": "Unmodified official Ubuntu noble release binary. Bundled Lua plugins are omitted. A launcher confines the reference process and keeps application data under DATA_DIR. The launcher loads a local seccomp guard after application startup to prohibit all external program execution.",
@@ -29,6 +32,10 @@
       "url": "https://codeload.github.com/xournalpp/xournalpp/tar.gz/refs/tags/v1.3.8",
       "version": "1.3.8",
       "sha256": "e6f64f1aa3cd58a5221200af3b907f96471fb04144fa29084febea6b44e52bc0"
+    },
+    "corresponding_source_mirror": {
+      "dataset": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "directory": "corresponding-sources/xournal/"
     }
   }
 }

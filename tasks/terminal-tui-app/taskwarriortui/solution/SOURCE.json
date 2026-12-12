@@ -18,7 +18,10 @@
   "bundled": [
     {
       "file": "taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz",
-      "built_from": "Taskwarrior 3.3.0 from https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v3.3.0/task-3.3.0.tar.gz; compiled without source changes on Ubuntu 24.04 with GCC 13.3.0 and Rust 1.94.0 using cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build && cmake --install build; strip --strip-unneeded bin/task. The archive contains the stripped task executable."
+      "built_from": "Taskwarrior 3.3.0 from https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v3.3.0/task-3.3.0.tar.gz; compiled without source changes on Ubuntu 24.04 with GCC 13.3.0 and Rust 1.94.0 using cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build && cmake --install build; strip --strip-unneeded bin/task. The archive contains the stripped task executable. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git.",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/taskwarriortui/taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz",
+      "sha256": "64f8fce2a3b2a54c42ff65ac8f69a6a3a161ecfff8abb07c18db0069995742f0"
     }
   ],
   "modifications": "No upstream source changes. taskwarrior-tui is the upstream release binary; the Taskwarrior executable is locally built and stripped. Separate launchers apply Landlock restrictions.",

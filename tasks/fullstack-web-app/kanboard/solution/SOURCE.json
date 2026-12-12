@@ -18,7 +18,10 @@
   "bundled": [
     {
       "file": "php-runtime-8.5.12.tar.gz",
-      "built_from": "PHP 8.5.12 compiled from the official php.net source for Ubuntu 24.04 x86_64 with the CLI and Kanboard required extensions. The installed opt/php/bin/php, Ubuntu shared libraries missing from the base image, and their license notices were gathered under opt/php and archived. The program and libraries are unmodified; PHP input and build flags are recorded in notes."
+      "built_from": "PHP 8.5.12 compiled from the official php.net source for Ubuntu 24.04 x86_64 with the CLI and Kanboard required extensions. The installed opt/php/bin/php, Ubuntu shared libraries missing from the base image, and their license notices were gathered under opt/php and archived. The program and libraries are unmodified; PHP input and build flags are recorded in notes. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git.",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/kanboard/php-runtime-8.5.12.tar.gz",
+      "sha256": "3dfa20add710834ace2b4305b8d16b8208722b53953a056713957adaeae36bd8"
     }
   ],
   "modifications": "Upstream release and PHP runtime are unmodified. Local startup/seed/router scripts configure the instance and restrict database management routes; PHP logs errors instead of displaying them.",

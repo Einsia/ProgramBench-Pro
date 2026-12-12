@@ -18,7 +18,10 @@
   "bundled": [
     {
       "file": "docker-build-layer.tar.gz",
-      "built_from": "Unmodified final build layer from the official benweet/stackedit:v5.15.4 container image (benweet/stackedit@sha256:b1505e5a1a56f8cbe395dd1989aa50dfa3773726c8ae763b69983d523734b0ce). The opt/stackedit/dist/ tree contains the production assets and source maps; the npm source archive alone does not contain this production build."
+      "built_from": "Unmodified final build layer from the official benweet/stackedit:v5.15.4 container image (benweet/stackedit@sha256:b1505e5a1a56f8cbe395dd1989aa50dfa3773726c8ae763b69983d523734b0ce). The opt/stackedit/dist/ tree contains the production assets and source maps; the npm source archive alone does not contain this production build. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git.",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/stackedit/docker-build-layer.tar.gz",
+      "sha256": "f4f33d3882d237583c9929093b641f80f480346bbd387e14063949cc4c1506cf"
     }
   ],
   "modifications": "none; the static server serves the original production bytes from the official image layer.",

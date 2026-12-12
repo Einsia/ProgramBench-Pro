@@ -23,7 +23,10 @@
   "bundled": [
     {
       "file": "gnumeric-runtime-1.12.62.tar.xz",
-      "built_from": "Unmodified Gnumeric 1.12.62 and GOffice 0.10.62 release sources, compiled on Ubuntu 24.04 x86_64 with prefix /proc/self/fd/9/upstream. GOffice uses the keyfile settings backend; Gnumeric disables Python, Perl, GDA and component embedding. Headers, pkg-config and gtk-doc output are removed and native files stripped. NOTICE contains the complete build and packaging commands."
+      "built_from": "Unmodified Gnumeric 1.12.62 and GOffice 0.10.62 release sources, compiled on Ubuntu 24.04 x86_64 with prefix /proc/self/fd/9/upstream. GOffice uses the keyfile settings backend; Gnumeric disables Python, Perl, GDA and component embedding. Headers, pkg-config and gtk-doc output are removed and native files stripped. NOTICE contains the complete build and packaging commands. Fetched and SHA-256 verified at build time by environment/fetch.py (via tools/fetch_assets.py) from Einsia/ProgramBench-Pro on Hugging Face; not committed in Git.",
+      "hosted_at": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "hf_path": "runtime-bundles/gnumeric/gnumeric-runtime-1.12.62.tar.xz",
+      "sha256": "fec5d7ed2f4c075d4e1d361a1235431f8b55663e99ed2edadd8f7e71ece662d4"
     }
   ],
   "modifications": "none; upstream product files are installed without patches",
@@ -38,6 +41,10 @@
         "license": "GPL-2.0-only OR GPL-3.0-only",
         "source": "goffice-0.10.62.tar.xz"
       }
-    ]
+    ],
+    "corresponding_source_mirror": {
+      "dataset": "https://huggingface.co/datasets/Einsia/ProgramBench-Pro",
+      "directory": "corresponding-sources/gnumeric/"
+    }
   }
 }

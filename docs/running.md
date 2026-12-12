@@ -10,9 +10,9 @@ This page covers ProgramBench Pro's environment, frontend verifier, and result r
 | Kernel | Landlock enabled, ABI 1 or newer; 20 tasks use it. ABI 2 supports cross-directory rename/link operations within permitted paths; ABI 3 adds file-truncation restrictions. |
 | Solving agent | 4 vCPUs, 16 GiB RAM, 20 GiB configured storage, 28,800 seconds per task |
 | Reference | Separate container during solving; for example, Gitea is capped at 2 CPUs / 8 GiB RAM. Inspect the task's `environment/docker-compose.yaml`. |
-| Verifier | Separate container with a task-specific time limit; 4 CPUs with 8 GiB RAM for 36 tasks and 12 GiB for BentoPDF. Each parallel lane adds another verifier. |
+| Verifier | Separate container with an 86,400-second (24-hour) time limit; 4 CPUs with 8 GiB RAM for 36 tasks and 12 GiB for BentoPDF. Each parallel lane adds another verifier. |
 
-The eight-hour limit covers the solving phase. Building images and running the verifier take additional time. For example, Gitea's configured verifier timeout is 98,400 seconds. GPU hardware is needed only if you choose to host model inference yourself.
+The eight-hour limit covers the solving phase. Building images and running the verifier take additional time (each task's configured verifier timeout is 86,400 seconds / 24 hours). GPU hardware is needed only if you choose to host model inference yourself.
 
 A kernel version alone does not establish that Landlock is enabled. On the required Linux x86_64 platform, this checks the host ABI:
 
@@ -46,7 +46,7 @@ export TMPDIR="$RUN_DIR/tmp" PYTHONDONTWRITEBYTECODE=1
 bash "$TASK_DIR/environment/build.sh"
 ```
 
-The build fetches downloads listed in `solution/SOURCE.json`, checks their SHA-256 hashes, and creates `program-bench-micro-{base,agent,reference,verifier}:1.0.0`. It then verifies runtime consistency and checks that the agent image excludes the reference implementation. Repeat the build for each task you intend to run.
+The build calls `environment/fetch.py` to automatically fetch and SHA-256 verify the task's frozen reference bundle (`tests/data/`) and any externalized runtime assets (from [Einsia/ProgramBench-Pro on Hugging Face](https://huggingface.co/datasets/Einsia/ProgramBench-Pro) or the pinned official upstream image where applicable, indexed in `assets-manifest.json`) together with the upstream downloads listed in `solution/SOURCE.json`, then creates `program-bench-micro-{base,agent,reference,verifier}:1.0.0`. It then verifies runtime consistency and checks that the agent image excludes the reference implementation. Repeat the build for each task you intend to run. To prefetch externalized assets ahead of time, run `python3 tools/fetch_assets.py --task <name>` or `python3 tools/fetch_assets.py --all` (set `HF_ENDPOINT` to use a Hugging Face mirror).
 
 Task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296. Configure Harbor to use the matching installed version. Provider-side web search must be disabled: it executes outside the container and can bypass the offline task boundary. For strict runs, use a model endpoint that pins the selected model and rejects provider-side tools.
 
@@ -111,7 +111,7 @@ Before reporting a full benchmark score, require exactly one complete, valid eva
 
 Check `full_suite`, `diagnostic`, `infrastructure_error`, and `reward` in each summary. Diagnostic subsets and infrastructure failures have no formal task score (`reward` is `null`). Harbor's job mean can treat missing rewards as zero; it is not a substitute for validating all 37 task results.
 
-For a directory containing one complete result per task in the standard `verifier/summary.json` layout, the following command validates coverage and calculates the score. It refuses duplicates and incomplete runs; it does not infer the model identity or choose among multiple runs.
+For a directory containing one complete result per task in the standard `verifier/summary.json` layout, the following command validates coverage and calculates the score. If you have not built every task in this checkout, run `python3 tools/fetch_assets.py --all --only tests-data` first so every task's `tests/data/manifest.json` is present. It refuses duplicates and incomplete runs; it does not infer the model identity or choose among multiple runs.
 
 ```bash
 python3 - "$RUN_DIR" <<'PY'

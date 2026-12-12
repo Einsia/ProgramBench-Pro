@@ -21,7 +21,21 @@ def sha256(path):
     return value.hexdigest()
 
 
+def fetch_external_assets(task_root):
+    task_root = task_root.resolve()
+    repo_root = task_root.parents[2]
+    helper = repo_root / 'tools' / 'fetch_assets.py'
+    manifest = repo_root / 'assets-manifest.json'
+    if not (helper.is_file() and manifest.is_file()):
+        return
+    if str(helper.parent) not in sys.path:
+        sys.path.insert(0, str(helper.parent))
+    import fetch_assets
+    fetch_assets.fetch_task(task_root.name, repo_root=repo_root)
+
+
 def fetch(task_root):
+    fetch_external_assets(task_root)
     solution = task_root.resolve() / 'solution'
     source = solution / 'SOURCE.json'
     metadata = json.loads(source.read_text(encoding='utf-8'))

@@ -18,7 +18,7 @@
   "bundled": [
     {
       "file": "drawdb-1.8.2-dist.tar.gz",
-      "built_from": "Unmodified /usr/share/nginx/html layer of the official ghcr.io/drawdb-io/drawdb:v1.8.2 linux/amd64 image, produced by the upstream release workflow from tag v1.8.2. The corresponding tag source is included via downloads."
+      "built_from": "Unmodified /usr/share/nginx/html layer of the official ghcr.io/drawdb-io/drawdb:v1.8.2 linux/amd64 image, produced by the upstream release workflow from tag v1.8.2. Fetched and SHA-256 verified directly from ghcr.io at build time by environment/fetch.py (via tools/fetch_assets.py); not committed in Git. The corresponding tag source is included via downloads."
     }
   ],
   "modifications": "Product assets are unchanged. The static server and runtime apply the serving and navigation policies described in configuration.",

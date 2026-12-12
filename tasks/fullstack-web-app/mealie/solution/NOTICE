@@ -12,9 +12,11 @@ from https://github.com/mealie-recipes/mealie/archive/refs/tags/v3.29.0.tar.gz.
 It is not bundled in the Git checkout. The reference image retains this archive
 and the libxcrypt source archive described below under /solution/.
 
-The runtime archive contains the unmodified application, compiled frontend,
-Python interpreter, Python packages, NLTK data and required shared libraries
-from the official Linux amd64 image identified in SOURCE.json. The package
+The runtime archive (mealie-3.29.0-runtime.tar.xz) is extracted and verified at
+build time by environment/fetch.py (via tools/fetch_assets.py) directly from the
+pinned official Linux amd64 image identified in SOURCE.json; it is not committed
+in Git. It contains the unmodified application, compiled frontend, Python
+interpreter, Python packages, NLTK data and required shared libraries. The package
 layout is relocated; start.sh supplies documented Mealie environment settings.
 No application behavior or source is patched. Python package metadata and their
 bundled licenses remain in the runtime's site-packages directories. Python

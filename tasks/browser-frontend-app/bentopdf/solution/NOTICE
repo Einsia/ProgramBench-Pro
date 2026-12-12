@@ -53,10 +53,17 @@ No proprietary or commercial-only implementation is used.
 
 Archive packaging
 
-The locally assembled site is stored in numbered .chunk001, .chunk002, ...
-files of at most 48,000,000 bytes. solve.sh concatenates them in lexical
-order into bentopdf-2.8.10-offline.zip. The static server reads that ZIP
-without extracting it. Product assets are unchanged by this packaging.
+The locally assembled site is hosted as a single archive,
+bentopdf-2.8.10-offline.zip, under runtime-bundles/bentopdf/ in the
+ProgramBench Pro Hugging Face dataset
+(https://huggingface.co/datasets/Einsia/ProgramBench-Pro), and fetched and
+SHA-256 verified at build time by environment/fetch.py (via
+tools/fetch_assets.py). It is not committed in Git. Complete corresponding
+source archives (BentoPDF 2.8.10, bentopdf-pdfium-viewer 051abe5b72a9, and
+coherentpdf 2.5.5) are hosted alongside it in corresponding-sources/bentopdf/
+on the same Hugging Face dataset. The static server reads
+bentopdf-2.8.10-offline.zip without extracting it. Product assets are
+unchanged by this packaging.
 
 The complete upstream release source is downloaded from
 https://api.github.com/repos/alam00000/bentopdf/tarball/v2.8.10
