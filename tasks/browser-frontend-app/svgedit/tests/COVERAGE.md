@@ -86,5 +86,5 @@ Excluded, with the reason:
 GUI episodes have call, token and active-time budgets in the manifest (`calls` 30 + 30 per checkpoint, `tokens`
 400,000 + 500,000 per checkpoint, `seconds` 300 + 240 per checkpoint), under the bridge ceilings of 400 calls and
 8,000,000 tokens per episode (the largest GUI episodes have 11 checkpoints: 360 calls, 5,900,000 tokens). The
-standard answer uses at most 40 % of each call and token budget under the evaluator (DeepSeek). Program episodes
+standard answer uses at most 40 % of each call and token budget under the host-bridge evaluator (paper evaluations use Kimi K3 with high reasoning effort). Program episodes
 need no evaluator.

@@ -92,9 +92,7 @@ other GUI episodes allow **2,000,000 tokens** each. Oracle usage is checked so o
 and peak episode tokens remain within 40% of these ceilings. Provider waiting
 is separately classified by the shared framework. Program episodes use
 `max(900 seconds, 5 × measured record duration)`; GUI wall limits add the frozen
-budget to `max(600 seconds, 5 × measured record duration)`. The verifier timeout
-is calibrated from their sum by the finalization script and is at least 86,400
-seconds. Product readiness is generic: `GET /` returns below 500 within 75 seconds.
+budget to `max(600 seconds, 5 × measured record duration)`. Product readiness is generic: `GET /` returns below 500 within 75 seconds.
 
 ## Additional offline interfaces
 

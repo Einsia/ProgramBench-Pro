@@ -157,8 +157,7 @@ validation still apply.
 ## Budgets and execution
 
 Per-episode call, token and active-time limits are defined in the manifest.
-Episodes run serially. The verifier timeout covers their wall-clock limits
-with startup and cleanup time. Program companions inspect the public output
+Episodes run serially. Program companions inspect the public output
 of each GUI goal.
 
 Third-party input attribution is in `fixtures/THIRD_PARTY.json`; the ebook

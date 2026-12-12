@@ -77,7 +77,7 @@ Every episode uses a fresh 1280×1024 English desktop and a UTC clock starting
 at 2026-06-15 12:00:00. Dialogs/menus use AT-SPI; drawn lists/trees and report
 content remain available in screenshots. Upload modification times are fixed.
 
-The evaluator is Kimi K3 with high reasoning effort. Default budgets for n GUI
+The evaluator model is configured by the host bridge (paper evaluations use Kimi K3 with high reasoning effort). Default budgets for n GUI
 checkpoints are min(200,55+30n) calls, min(2400,540+240n) seconds and
 min(2,000,000,500,000+300,000n) tokens. Mapping imports, OFX and parameterized
 budgets have 150–300 calls; reconciliation, backup, custom-field and multi-lot
@@ -87,7 +87,7 @@ has 320 calls, 3600 seconds and 4,000,000 tokens. The account-details episode ha
 budget override has 300 calls and 4,500,000 tokens; QIF roundtrip has 320 calls
 and 5,000,000 tokens. The executable manifest contains
 the exact per-episode budgets. Oracle calibration requires both calls and tokens
-to remain within 40% on the standard answer. Episode and overall wall limits
+to remain within 40% on the standard answer. Per-episode wall limits
 are computed from measured reference durations by the shared runtime.
 
 ## Unavailable interfaces

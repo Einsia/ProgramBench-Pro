@@ -79,6 +79,6 @@ Excluded, with the reason:
 
 ## Budgets and time
 
-The manifest defines each episode's call, token, active-time and wall-clock
-limits. Episodes run serially; program episodes use no evaluator. The
-verifier timeout includes startup and cleanup time in addition to those limits.
+The manifest defines each GUI episode's call, token and active-time budgets;
+per-episode wall-clock limits are derived from recorded reference durations.
+Episodes run serially; program episodes use no evaluator.

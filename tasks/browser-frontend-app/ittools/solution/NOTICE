@@ -22,7 +22,7 @@ The complete corresponding source of the release is the git archive of the tag v
 5732483fc24a6e6818839060bdf3cc7d9d324b9f):
 https://github.com/CorentinTh/it-tools/archive/refs/tags/v2024.10.22-7ca5933.tar.gz
 (sha256 462f31140ef535ade19aa8c808084a5e13e58e4f0391850acb326cdb9244b759). A copy, it-tools-v2024.10.22-7ca5933-source.tar.gz,
-is kept next to this file in the task's solution directory of the repository. It contains the sources, the lockfile
+is fetched and SHA-256 verified at build time by environment/fetch.py from SOURCE.json (not committed in Git). It contains the sources, the lockfile
 and the build configuration from which the archive above was built.
 
 Serving policy

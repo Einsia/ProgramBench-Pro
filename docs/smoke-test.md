@@ -1,6 +1,6 @@
 # A program-only oracle smoke test
 
-These commands target the micro task. Run them from the repository root on a Linux x86_64 Docker host with the documented build dependencies. They exercise source fetching, all four images, standard-answer installation, and one deterministic episode. They do not run a solving agent or call a frontend verifier API. A diagnostic subset intentionally produces no formal task score (`reward` is `null`).
+These commands target the micro task. Run them from the repository root on a Linux x86_64 Docker host with the documented build dependencies. They exercise source fetching, all four images, reference installation, and one deterministic episode. They do not run a solving agent or call a frontend verifier API. A diagnostic subset intentionally produces no formal task score (`reward` is `null`).
 
 First check the actual Landlock ABI on the Docker host. A kernel version check is insufficient:
 

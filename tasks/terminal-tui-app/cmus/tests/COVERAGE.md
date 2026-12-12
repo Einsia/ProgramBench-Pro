@@ -139,6 +139,6 @@ candidate errors affect the relevant points and the shared driver recovers befor
 responses never count as valid empty selections. Private paths and irrelevant fields are normalized/ignored.
 
 GUI episodes use 120 calls, 800,000 tokens and 1,200 active seconds, except `gui-marked-edit-1`, with 200 calls,
-2,000,000 tokens and 2,400 active seconds, and `gui-filter-edit`, with 120 calls, 1,200,000 tokens and 1,200 active seconds. The evaluator is Kimi K3, effort high, using only the public terminal
+2,000,000 tokens and 2,400 active seconds, and `gui-filter-edit`, with 120 calls, 1,200,000 tokens and 1,200 active seconds. The evaluator model is configured by the host bridge (paper evaluations use Kimi K3 with high effort), using only the public terminal
 operations. The final measured calls/token peaks must be at most 40% of the applicable budgets. Frozen record
-durations determine per-episode wall limits; verifier timeout includes their sum plus overhead.
+durations determine per-episode wall limits.

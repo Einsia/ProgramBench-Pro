@@ -108,4 +108,4 @@ Excluded, with the reason:
 
 ## Budgets and time
 
-GUI episodes have call, token and active-time budgets in the manifest (calls 30 + 30 per checkpoint, tokens 400,000 + 500,000 per checkpoint, seconds 300 + 240 per checkpoint). Program episodes need no evaluator and run under the wall-clock limit recorded in the manifest.
+GUI episodes have call, token and active-time budgets in the manifest (calls 30 + 30 per checkpoint, tokens 400,000 + 500,000 per checkpoint, seconds 300 + 240 per checkpoint). Program episodes need no evaluator and run under per-episode wall-clock limits derived from recorded reference durations.

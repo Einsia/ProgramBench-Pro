@@ -151,6 +151,4 @@ settled terminal. It does not receive program-check feedback. GUI budgets are
 episode. The evaluator model and effort are configured by the host bridge.
 
 Program wall limits are max(900 seconds, 5 × measured record duration); GUI
-limits additionally include their active budget. Frozen durations determine
-the final verifier timeout, which exceeds the sum of limits with at least
-10 percent headroom and is at least 86,400 seconds.
+limits additionally include their active budget.

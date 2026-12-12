@@ -109,14 +109,12 @@ local product connection as online while all external requests stay blocked.
 For a GUI episode with n checkpoints the evaluator budget is min(400, 120 + 60n) calls,
 600 + 240n active seconds and 600,000 + 250,000n cumulative input/output tokens.
 The inventory-finder episode has 2,000,000 tokens for its longer filter and inventory flow.
-The evaluator is Kimi K3 with high reasoning effort,
-configured by the host bridge. Program episodes make no model calls.
+The evaluator model is configured by the host bridge (paper evaluations use Kimi K3 with high reasoning effort).
+Program episodes make no model calls.
 
 Every episode gets fresh solution and data directories. Program wall limits
 are max(900 seconds, five times measured record duration). GUI wall limits add
 the active-seconds budget to max(600 seconds, five times record duration).
-The verifier timeout is at least 86,400 seconds and is set from the total limits
-with at least 10% margin when the frozen bundle is adopted.
 
 ## Exclusions and boundaries
 

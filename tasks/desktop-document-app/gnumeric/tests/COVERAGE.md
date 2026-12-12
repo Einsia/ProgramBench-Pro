@@ -177,8 +177,7 @@ unmodified.
 
 Every GUI episode has 300 model calls, 5,000,000 tokens and 3,000 seconds.
 The episode runner derives additional setup limits from recorded duration; program episodes
-use at least 900 seconds or five times their record duration. task.toml keeps
-at least 10% headroom over the sum of all episode limits.
+use at least 900 seconds or five times their record duration.
 
 The display is 1280×900, English C.UTF-8, UTC, fixed wall clock
 2024-06-15 12:00:00 and GNUMERIC_PRNG_SEED=program-bench. Animation and cursor

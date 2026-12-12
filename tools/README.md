@@ -71,7 +71,7 @@ into an external directory using its build environment, then pass that installed
 directory as `--candidate`. It follows exactly the same parallel path as a
 model's saved candidate. The original directory is copied before use and is
 never mounted writable or chowned by the runner. `record` runs serially and
-produces the standard-answer bundle. Validate the bundle before placing it in
+produces the frozen reference bundle. Validate the bundle before placing it in
 `tests/data` and building the images. The comparison runner reads frozen truth
 without modifying it.
 

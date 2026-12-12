@@ -78,7 +78,6 @@ operations. Import episodes wait for the visible current-colors palette to finis
 this prevents the asynchronous palette from making a populated sprite follow the empty-canvas import route.
 Every episode is serial within its verifier. Program wall limits are max(900 seconds, five times
 measured reference duration); GUI limits add the interaction budget to max(600 seconds, five times measured reference duration).
-`task.toml` sets the verifier timeout from the sum of these limits with overhead, never below 86,400 seconds.
 
 ## Exclusions
 

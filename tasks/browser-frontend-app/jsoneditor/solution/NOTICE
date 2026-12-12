@@ -19,8 +19,9 @@ limitations under the License.
 
 Offline packaging notice
 ------------------------
-The original jsoneditor-10.4.3.tgz archive is redistributed unchanged. The
-static host localizes fixed remote dependencies of the shipped examples.
+The original jsoneditor-10.4.3.tgz archive is fetched and SHA-256 verified
+unchanged at build time by environment/fetch.py from SOURCE.json (not committed
+in Git). The static host localizes fixed remote dependencies of the shipped examples.
 Original product scripts and HTML logic are not changed. Source and hashes
 are in SOURCE.json and vendor/SOURCE.json. The original archive includes
 source and source maps.

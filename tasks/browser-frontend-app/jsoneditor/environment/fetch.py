@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch and verify the downloads listed in solution/SOURCE.json using the standard library."""
+"""Fetch and verify externalized assets (via tools/fetch_assets.py) and solution/SOURCE.json downloads using the standard library."""
 import argparse
 import hashlib
 import json

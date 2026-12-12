@@ -1,6 +1,7 @@
 Miniflux 2.3.4
 
-Includes the unmodified official Linux amd64 executable from:
+Uses the unmodified official Linux amd64 executable, fetched and SHA-256 verified
+at build time by environment/fetch.py from SOURCE.json (not committed in Git):
 https://github.com/miniflux/v2/releases/download/2.3.4/miniflux-linux-amd64
 
 The product is licensed under Apache-2.0; the full license is in LICENSE.

@@ -153,5 +153,4 @@ calls, 2400000 tokens and 1800 active seconds for their multi-prompt operations.
 Budgets are checked against the standard-answer oracle; calls and token peak
 must stay within 40% of the allowed amount. Program wall limits are
 max(900 seconds, five times the recorded duration); GUI limits add their active
-budget to max(600 seconds, five times the recording). The verifier timeout in
-`task.toml` includes all episode limits plus startup margin.
+budget to max(600 seconds, five times the recording).

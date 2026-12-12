@@ -433,7 +433,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task', type=Path, required=True)
     parser.add_argument('--image', required=True, help='built verifier image; pinned by image ID for the run')
-    parser.add_argument('--candidate', type=Path, required=True, help='saved candidate OR installed standard answer')
+    parser.add_argument('--candidate', type=Path, required=True, help='saved candidate OR installed reference application')
     parser.add_argument('--truth', type=Path, help='external frozen bundle; default task/tests/data')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--parallelism', type=int, choices=(1, 2, 4), default=1)

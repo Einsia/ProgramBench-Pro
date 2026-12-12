@@ -26,9 +26,9 @@ frontend assertions; backend assertions are unbounded.
 ## One runtime for exploration and evaluation
 
 The task's black-box runtime (`environment/runtime/`, installed at
-`task.RUNTIME`) drives whatever solution directory it is given: the standard
-answer in the reference container while the model explores, and the candidate
-(or the standard answer during record) in the verifier. The verifier runs
+`task.RUNTIME`) drives whatever solution directory it is given: the reference
+application in the reference container while the model explores, and the candidate
+(or the reference application during record) in the verifier. The verifier runs
 episodes one at a time. For each episode it copies `/app/solution`, starts
 the runtime as root against that copy and a fresh instance directory (the
 product runs as the candidate user; the runtime's socket is private to root),
@@ -48,7 +48,8 @@ broker logs are private to root; product state remains writable by the product.
   reset, status). Checks of internal state are not allowed.
 - Readiness is surface-generic and identical for reference and candidate: web,
   an HTTP status below 500 for `GET /` on `PORT`; desktop, an accessible window;
-  terminal, the control interface answers and the screen is drawn.
+  terminal, the screen is drawn (and the native control socket answers where the
+  product exposes one, such as `cmus`).
 
 ## Manifest
 
@@ -185,7 +186,7 @@ Each task configures `[verifier].timeout_sec = 86400` (24 hours).
 
 ## Record, compare and frozen data
 
-Record drives the installed standard answer with deterministic reference
+Record drives the installed reference application with deterministic reference
 recipes through the same runtime operations and no model calls, captures
 reference evidence with the evaluator's observation function, and publishes a
 bundle only when every declared assertion passes. Two records must agree on the

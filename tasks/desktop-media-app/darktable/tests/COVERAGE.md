@@ -111,8 +111,8 @@ Most GUI episodes allow 220 model calls, 3,000,000 tokens and 2,400 seconds of
 non-provider wall time. Style creation, history lifecycle, auxiliary viewing
 and collection rules allow 300 calls, 4,500,000 tokens and 3,000 seconds. The
 style lifecycle allows 400 calls, 6,000,000 tokens and 3,600 seconds. Recorded
-durations determine episode wall limits. The host bridge selects Kimi K3
-with high effort; model identity is independent of the frozen bundle.
+durations determine episode wall limits. The host bridge selects the evaluator model at runtime (paper evaluations use Kimi K3
+with high effort); model identity is independent of the frozen bundle.
 
 ## Boundaries
 

@@ -201,8 +201,8 @@ including model-request retries. The
 reference's observed call count and token peak must remain below 40% of these
 limits. CLI output is streamed with a 1 MiB limit per stream and a 60-second
 timeout; exceeding either returns candidate failure while the broker survives.
-The frozen record stores episode durations; the runner computes wall limits
-from these measurements, and the verifier timeout covers their sum with margin.
-The model and endpoint are selected by the host bridge (Kimi K3, high effort),
+The frozen record stores episode durations; the runner computes per-episode wall limits
+from these measurements.
+The model and endpoint are selected by the host bridge (paper evaluations use Kimi K3 with high effort),
 not frozen into the task.
 

@@ -1,6 +1,8 @@
 darktable 5.6.2 reference runtime
 
-The official Darktable-5.6.2-x86_64.AppImage is redistributed unmodified.
+The official Darktable-5.6.2-x86_64.AppImage is fetched and SHA-256 verified
+unmodified at build time by environment/fetch.py from SOURCE.json (not committed
+in Git).
 Copyright Johannes Hanika and the darktable contributors. darktable is
 licensed under GPL-3.0-or-later; see the full text in LICENSE and the
 PhotoSwipe notice in LICENSES/PhotoSwipe.txt. This task is not affiliated with the darktable project.
@@ -8,8 +10,9 @@ PhotoSwipe notice in LICENSES/PhotoSwipe.txt. This task is not affiliated with t
 Upstream release:
 https://github.com/darktable-org/darktable/releases/tag/release-5.6.2
 
-The corresponding upstream source archive darktable-5.6.2.tar.xz is included
-here and is also available at:
+The corresponding upstream source archive darktable-5.6.2.tar.xz is fetched and
+SHA-256 verified at build time by environment/fetch.py from SOURCE.json (not
+committed in Git), and is available at:
 https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2.tar.xz
 SHA-256: d2da92c670401d350b576431f21e58bee40348e1f5078201a8a1b8c270585834
 The source includes build scripts and third-party submodules. Bundled system

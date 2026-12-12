@@ -83,7 +83,7 @@ Chromium viewport 1280×900, en-US, UTC. The runtime exposes visible controls,
 embedded document text, screenshots, uploads/downloads and normal GUI actions.
 GUI budget: calls max(200,50n), tokens max(3,000,000,600,000n), active seconds
 max(1800,360n) for n checkpoints. Program wall limits are at least 900 seconds and five times the
-measured reference duration; verifier timeout is calibrated from their sum.
+measured reference duration.
 
 ## Exclusions
 

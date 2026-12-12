@@ -61,7 +61,7 @@ class Hooks:
         """Before a GUI checkpoint is operated (for example capture the saved state)."""
 
     def recipe(self, ctx, checkpoint):
-        """Record mode: drive the standard answer through runtime GUI operations."""
+        """Record mode: drive the reference application through runtime GUI operations."""
         raise NotImplementedError('GUI checkpoint without a reference recipe')
 
     def collect(self, ctx, checkpoint):

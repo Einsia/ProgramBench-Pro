@@ -171,7 +171,7 @@ For n checkpoints, GUI budgets are 400 model calls,
 max(4,000,000,1,000,000+1,000,000n) tokens, and max(1800,900+450n) seconds.
 Program wall limits are max(900 seconds, five times measured record duration);
 GUI wall limits add their budget seconds to max(600 seconds, five times record
-duration). `task.toml` reserves at least 110% of all limits and startup margins.
+duration).
 Oracle usage is checked so the standard answer stays below roughly 40% of call
 and token budgets.
 

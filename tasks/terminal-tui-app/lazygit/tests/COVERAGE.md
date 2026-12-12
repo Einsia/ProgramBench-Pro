@@ -65,4 +65,4 @@ The evaluator uses `key`, `keys`, `type` and `wait` and reads `screen` in a 120x
 
 File-case recipes wait up to ten seconds for the submitted commit subject to appear through the read-only Git channel before observing the resulting history and patch. This accommodates asynchronous writes after the terminal becomes quiet; the regular assertions still decide whether the operation succeeded.
 
-For a GUI episode with `n` checkpoints, budgets are `min(220, 130 + 30n)` calls, `min(1500, 600 + 120n)` active seconds and `min(1600000, 1000000 + 200000n)` tokens. Episode wall limits derive from recorded durations, and the overall verifier limit exceeds their sum with margin.
+For a GUI episode with `n` checkpoints, budgets are `min(220, 130 + 30n)` calls, `min(1500, 600 + 120n)` active seconds and `min(1600000, 1000000 + 200000n)` tokens. Per-episode wall limits derive from recorded durations.

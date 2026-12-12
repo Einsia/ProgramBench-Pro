@@ -76,9 +76,8 @@ For n checkpoints a GUI episode normally has 80+45n evaluator calls, 600,000+300
 3,000,000 for plain-text and HTML folder imports, 2,000,000 for Markdown folder import,
 3,500,000 for multi-node replacement and 2,500,000 for preference import. Small headings have
 2,400 seconds for heading and TOC inspection; plain-text and HTML folder imports have 200 calls,
-and HTML folder import has 3,000 seconds. Program episodes use no model. The episode runner derives wall-clock limits from measured
-record durations and the declared GUI budgets; the verifier timeout includes all episode limits and
-startup margin.
+and HTML folder import has 3,000 seconds. Program episodes use no model. The episode runner derives per-episode wall-clock limits from measured
+record durations and the declared GUI budgets.
 
 ## Environment boundaries
 
