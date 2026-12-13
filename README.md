@@ -73,7 +73,27 @@ bash "$TASK_DIR/environment/build.sh"
 
 This automatically fetches and SHA-256 verifies the task's frozen reference bundle and any externalized runtime assets from [Hugging Face](https://huggingface.co/datasets/Einsia/ProgramBench-Pro) (set `HF_ENDPOINT` to use a mirror, or run `python3 tools/fetch_assets.py --all` to prefetch all 37 tasks), then builds and checks the task's base, agent, reference, and verifier images. The [program-only smoke test](docs/smoke-test.md) checks one reference episode without model API calls. Keep run outputs, temporary files, and credentials outside the checkout.
 
-**Configure the frontend verifier.** Verification uses a separate model through a host-side bridge because verifier containers are offline. Set its endpoint and credential, and connect a private bridge directory to each assessment as described in [benchmark setup](docs/running.md#frontend-verifier). The paper uses `kimi-k3` at `high` effort. The task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296.
+**Configure the frontend verifier.** Verification uses a separate model through a host-side bridge because verifier containers are offline. Prepare `KEY_FILE` and `EVAL_BASE_URL` (and connect a private bridge directory, or let `ParallelVerifier` manage bridges automatically) as described in [benchmark setup](docs/running.md#frontend-verifier). The paper uses `kimi-k3` at `high` effort. The task images preinstall Codex CLI 0.162.1 and Claude Code 2.1.296.
+
+**Run an evaluation with Harbor.** Because agent containers run with `network_mode = "no-network"`, pass `--allow-agent-host` for your model API host, pin `--ak version=...` to the preinstalled CLI, and disable web search:
+
+```bash
+export OPENAI_API_KEY=... # or ANTHROPIC_API_KEY=... (and optional *_BASE_URL)
+PYTHONPATH="$PWD/tools" harbor run \
+  --path "$TASK_DIR" \
+  --agent codex --model openai/gpt-6.1-sol --effort high \
+  --ak version=0.162.1 --ak disable_web_search=true \
+  --allow-agent-host api.openai.com \
+  --verifier harbor_parallel_verifier:ParallelVerifier \
+  --verifier-kwarg "task_root=$PWD/$TASK_DIR" \
+  --verifier-kwarg "image=program-bench-micro-verifier:1.0.0" \
+  --verifier-kwarg "api_key_file=$KEY_FILE" \
+  --verifier-kwarg "base_url=$EVAL_BASE_URL" \
+  --verifier-kwarg parallelism=2 \
+  --jobs-dir "$RUN_DIR/jobs"
+```
+
+See [running with Harbor](docs/running.md#run-an-evaluation-with-harbor) for Claude Code, custom `base_url` endpoints, the default verifier, and two-stage evaluation.
 
 ## Repository layout
 
