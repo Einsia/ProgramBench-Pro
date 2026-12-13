@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "benchmark": "ProgramBench Pro",
+  "benchmark_version": "1.0.0",
+  "hf_repo": "Einsia/ProgramBench-Pro",
+  "hf_revision": "v1.0.0",
+  "tests_data": {
+    "bentopdf": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/bentopdf.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/bentopdf/tests/data",
+      "files": 1036,
+      "size_bytes": 10214253,
+      "sha256": "67206129d38401a1afdd47068d5a6cf437dbd33057164d4c7a8236ec922d5285",
+      "manifest_json_sha256": "1185788d7c4e9d5044aa92067c0703424e7c2b14766f179e94e759c3b531fc11"
+    },
+    "drawdb": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/drawdb.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/drawdb/tests/data",
+      "files": 896,
+      "size_bytes": 36321924,
+      "sha256": "1e918a407f2c0eae95938e64565ea726d01c1a1b26838a8d75baeaf5c046fbcb",
+      "manifest_json_sha256": "e599a0f48f51a7af314bfcfb3da8759e2d0e45dd9ce9d7ae3aad956cd65ae77e"
+    },
+    "ittools": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/ittools.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/ittools/tests/data",
+      "files": 478,
+      "size_bytes": 26726985,
+      "sha256": "b60d1810d4e8a8071944d5c4c33be2bdd67fdb7ffccf0be1b1da369833947204",
+      "manifest_json_sha256": "ef6678eb0c29a258c0f5ed430faa5074b7f426c8161876ce3568f6e0fed95399"
+    },
+    "jsoneditor": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/jsoneditor.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/jsoneditor/tests/data",
+      "files": 952,
+      "size_bytes": 11575503,
+      "sha256": "48e03f9eef8f0be8a50769595bd6141a534605f55567eaebf7956b19d0701822",
+      "manifest_json_sha256": "cfc18f668e254bce003cb4e11cfd59d9fc93c4f86ca31bddb8963c60dbeea29c"
+    },
+    "piskel": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/piskel.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/piskel/tests/data",
+      "files": 679,
+      "size_bytes": 10426670,
+      "sha256": "ce78a5c3782d85b9eb33f9460c5230a362fdfca94b4d22b72ecee2d5b96781d2",
+      "manifest_json_sha256": "2d42d038438fb84765fa7320b9eba85b040686d73643b454f962374e9a5c90c1"
+    },
+    "stackedit": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/stackedit.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/stackedit/tests/data",
+      "files": 858,
+      "size_bytes": 9165019,
+      "sha256": "1cfba54de2c6f1c328a158f41adec7a81ba06197dbfd7d96f39ed2925d9c8745",
+      "manifest_json_sha256": "33a752dad84419e0011fc0722e995987e9e8506da33f81e738bd18bae4520ef1"
+    },
+    "svgedit": {
+      "category": "browser-frontend-app",
+      "hf_path": "tests-data/svgedit.tar.gz",
+      "extract_to": "tasks/browser-frontend-app/svgedit/tests/data",
+      "files": 753,
+      "size_bytes": 12958148,
+      "sha256": "d5d721e93e0152b8ae1e622b55218a5de8dba52c9c93a200c92213bae260f824",
+      "manifest_json_sha256": "d61eabd210d3f011a212f15a19079b9334093d42b79f7a3a2400695a8eb09419"
+    },
+    "cherrytree": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/cherrytree.tar.gz",
+      "extract_to": "tasks/desktop-document-app/cherrytree/tests/data",
+      "files": 569,
+      "size_bytes": 10634535,
+      "sha256": "ff4e0a766d66ac9bb01090f1f72c93cd6fc3b4738c45ac515cf636aa421fd266",
+      "manifest_json_sha256": "2e5274ad025895d9845431590786b875571b5bd4151c8e1d62388f556414d70a"
+    },
+    "gnumeric": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/gnumeric.tar.gz",
+      "extract_to": "tasks/desktop-document-app/gnumeric/tests/data",
+      "files": 596,
+      "size_bytes": 13745100,
+      "sha256": "2038cbb9521425b1e933d089877861202bf0fe9232107086e2d59fb9263e4f37",
+      "manifest_json_sha256": "fd74f2f0cf0f9d2cd954a7ebd54335cf3223fd8e7da49ef2a1e005a5fdc3275e"
+    },
+    "joplin": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/joplin.tar.gz",
+      "extract_to": "tasks/desktop-document-app/joplin/tests/data",
+      "files": 467,
+      "size_bytes": 9055422,
+      "sha256": "76c31f6df5237960253a60404b436a3e02e7b40dec8aaae3f55538b0fc2eef01",
+      "manifest_json_sha256": "010ad04131e01c934e46e10174aff4c5be628d913f02083f17978c7c811510fc"
+    },
+    "marktext": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/marktext.tar.gz",
+      "extract_to": "tasks/desktop-document-app/marktext/tests/data",
+      "files": 110,
+      "size_bytes": 687293,
+      "sha256": "72880b397626d3e482fcb84eeebcbb95ebca322745d52d3d61d262107ec2a472",
+      "manifest_json_sha256": "fb4dbbd12468ca60660fc0dc12b306f3349747274f9350283dc19376d57ccc8c"
+    },
+    "moneymanagerex": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/moneymanagerex.tar.gz",
+      "extract_to": "tasks/desktop-document-app/moneymanagerex/tests/data",
+      "files": 556,
+      "size_bytes": 22555952,
+      "sha256": "2c63308f5da81db0dcba1ccf37ec38b8a039604281f40dc5272e1f95be333709",
+      "manifest_json_sha256": "b5a6160b16d284c4a607a95f51bf7dd1e6ff532bd0f544f6762cdffd72bc2f7a"
+    },
+    "xournal": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/xournal.tar.gz",
+      "extract_to": "tasks/desktop-document-app/xournal/tests/data",
+      "files": 618,
+      "size_bytes": 20894573,
+      "sha256": "c6076a20a46fd7bc4c78ea853309dc36682b23f0b453c7f6795ca8336a329a6e",
+      "manifest_json_sha256": "848b87946336a36262036e8042b1ce10d4069b4dfdc44c99ce827d956b157b70"
+    },
+    "zim": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/zim.tar.gz",
+      "extract_to": "tasks/desktop-document-app/zim/tests/data",
+      "files": 206,
+      "size_bytes": 2248117,
+      "sha256": "ecfd16c65b6272011a783243a6af41d5ff90fe51076cd97d90774137d25a7750",
+      "manifest_json_sha256": "9179562d83646a10890f5f0bb381ae5d51fc52c503f430a84253eebc2aeba4f6"
+    },
+    "zotero": {
+      "category": "desktop-document-app",
+      "hf_path": "tests-data/zotero.tar.gz",
+      "extract_to": "tasks/desktop-document-app/zotero/tests/data",
+      "files": 440,
+      "size_bytes": 13693186,
+      "sha256": "a24b1562c8e754d142b63cffa4c0b6ab11d5e6adab1fc56c26fe9fd262df1c19",
+      "manifest_json_sha256": "c5136e4d6e53af4c25bee9f8e56e16596cafbe225af1b36dac6b3cae77c38c00"
+    },
+    "audacity": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/audacity.tar.gz",
+      "extract_to": "tasks/desktop-media-app/audacity/tests/data",
+      "files": 245,
+      "size_bytes": 7330007,
+      "sha256": "6cd46525c65f517af033078f1d674ecf30fa44e6cb7bbda43eefef0ee897aa87",
+      "manifest_json_sha256": "6962a9a9589dc9699d9bc16c54d9839c5445731fc35e29822da79b5185d69030"
+    },
+    "darktable": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/darktable.tar.gz",
+      "extract_to": "tasks/desktop-media-app/darktable/tests/data",
+      "files": 336,
+      "size_bytes": 30450958,
+      "sha256": "9e545494dba89b68c606bf85579e9280c1d9a5cc061560bda1a9fcddd3a4a2d9",
+      "manifest_json_sha256": "e95168c18fe9f74ff29cae17d063964978ed45bbae096a2c86f8d9baf3f69095"
+    },
+    "hydrogen": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/hydrogen.tar.gz",
+      "extract_to": "tasks/desktop-media-app/hydrogen/tests/data",
+      "files": 367,
+      "size_bytes": 21085839,
+      "sha256": "830fa1348a20385287b24e9bca72d5a54a07d4ef99deb5d5069edcdf7d975543",
+      "manifest_json_sha256": "76481153799a53f9e4107c1ecc5c4bae89788dcc787349d31d1fbca9daf024e5"
+    },
+    "lmms": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/lmms.tar.gz",
+      "extract_to": "tasks/desktop-media-app/lmms/tests/data",
+      "files": 271,
+      "size_bytes": 7462398,
+      "sha256": "4f42191f908ce259a441e6337f7b7f7a7599bff7cf209773c0bf595f7d7b7739",
+      "manifest_json_sha256": "9528158f6f992762df134b3a56d3fb26a6a9b733c6e9506c9c7b726db7668a12"
+    },
+    "musescorestudio": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/musescorestudio.tar.gz",
+      "extract_to": "tasks/desktop-media-app/musescorestudio/tests/data",
+      "files": 142,
+      "size_bytes": 3099855,
+      "sha256": "d45bf6e79295bed5e91376683a638e15ea652c3fb2560c6d7f3ecb351ef9f7b4",
+      "manifest_json_sha256": "dcdb6d1171f8670eb75c26684fd7d290256571e9589186046ba3fcdd7526739b"
+    },
+    "musicbrainzpicard": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/musicbrainzpicard.tar.gz",
+      "extract_to": "tasks/desktop-media-app/musicbrainzpicard/tests/data",
+      "files": 328,
+      "size_bytes": 13056932,
+      "sha256": "b293e320c6e29367fa65ad9a4d5633b30824748d75241e325068c2d12862feb7",
+      "manifest_json_sha256": "1807323ea909e92d09d7810e66e8a816fa2f3ca30fdcb6a602712c43adeaefb3"
+    },
+    "strawberry": {
+      "category": "desktop-media-app",
+      "hf_path": "tests-data/strawberry.tar.gz",
+      "extract_to": "tasks/desktop-media-app/strawberry/tests/data",
+      "files": 328,
+      "size_bytes": 26131861,
+      "sha256": "307c13ee93ea0575237237e1089aad5de85b85fe5c59b04c0a5a55edd3d4fb4f",
+      "manifest_json_sha256": "d789ab91a1f00abb305ee30a2f7206f49273809de4f7eb796c17f65b71c06e6b"
+    },
+    "gitea": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/gitea.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/gitea/tests/data",
+      "files": 312,
+      "size_bytes": 8205125,
+      "sha256": "282ea846088e09a0ec9d7196be9ecda1386f9c284b4ecf4aea69d1c8ba3fbafd",
+      "manifest_json_sha256": "36b5e815700710711603b2afb7c9241a15999e2f508272463fbe4e9bb1ff8d3b"
+    },
+    "grocy": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/grocy.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/grocy/tests/data",
+      "files": 399,
+      "size_bytes": 8850235,
+      "sha256": "b89ba8c7a383f983b43d357cef899067db4cbd9ff00026657a6da86fa5cc85ea",
+      "manifest_json_sha256": "fd24a73dbf991994fea995ce199a1e38a19261c9cfc493422d9a48b7a449e99f"
+    },
+    "kanboard": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/kanboard.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/kanboard/tests/data",
+      "files": 381,
+      "size_bytes": 8237790,
+      "sha256": "685c8be7d032e8d32ca6bdf499e35261beb4f6f253e3c26e08ceea900b3dbdf6",
+      "manifest_json_sha256": "871b765587f9b6ad471f07a63a26531be86f145b838825a296abae4c8a31002b"
+    },
+    "komga": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/komga.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/komga/tests/data",
+      "files": 380,
+      "size_bytes": 6393011,
+      "sha256": "cfa9332434b541d9c655488a6dfca2c1ccdfb167755531d6342ebfe110c5cc18",
+      "manifest_json_sha256": "f9f01e711edd9fff31571c5753e5e1ee442ad44371faac7e0935b372bf474a27"
+    },
+    "mealie": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/mealie.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/mealie/tests/data",
+      "files": 351,
+      "size_bytes": 7478724,
+      "sha256": "017a8490338ccacb03e3511f80ff81518d74826c75154f619de31e121070e003",
+      "manifest_json_sha256": "02ef5be0d85b40b1b4a25353e07987482f86bbfc80e9e19d2b5f726673a9fe84"
+    },
+    "miniflux": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/miniflux.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/miniflux/tests/data",
+      "files": 287,
+      "size_bytes": 4445726,
+      "sha256": "d08a21ead56217257472d36b35474bf9e528759bee52a549de9e4e210b030cc7",
+      "manifest_json_sha256": "8b9b498aea7ed63f96772fa4723ab4fe21fcc63019f48588c3a7f96a07f014ff"
+    },
+    "navidrome": {
+      "category": "fullstack-web-app",
+      "hf_path": "tests-data/navidrome.tar.gz",
+      "extract_to": "tasks/fullstack-web-app/navidrome/tests/data",
+      "files": 265,
+      "size_bytes": 4701822,
+      "sha256": "758074d54fbd7133559aa14574a3dede409a6b4871dfb361c55cbefc6e60c5c3",
+      "manifest_json_sha256": "169200ade1c5ad1bf02398839352b17aaaf30d5e1bfecb6a8a541a45e08065ab"
+    },
+    "calcurse": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/calcurse.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/calcurse/tests/data",
+      "files": 245,
+      "size_bytes": 187665,
+      "sha256": "f69370fc356a35c7c0410b5f00fbf1c7cb4560e28162d792a76f59e655abb928",
+      "manifest_json_sha256": "2765e5390aa49eee36d83056bfad44f954ff4a18f763785e6c64e05046b82331"
+    },
+    "cmus": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/cmus.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/cmus/tests/data",
+      "files": 271,
+      "size_bytes": 2128651,
+      "sha256": "18ffe8dc86dd7fe49ee3e4b0ce54f74848a262591d0715d350b7d9836a67f35f",
+      "manifest_json_sha256": "ff9888a074166ada867947cf94000ada742d7da000d4d9571937e50e4020190c"
+    },
+    "lazygit": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/lazygit.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/lazygit/tests/data",
+      "files": 191,
+      "size_bytes": 158678,
+      "sha256": "76e41a0ec819de4c41ee8feb826f59ab25d4278ef5737c969fd5499cadfe6d68",
+      "manifest_json_sha256": "938215e2eeef1a97aecbf2fde5449379ae99e2f3433d02277f7c7547c154888d"
+    },
+    "micro": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/micro.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/micro/tests/data",
+      "files": 257,
+      "size_bytes": 163628,
+      "sha256": "dc6cca5edc2fcc75fb758da228d781ee31c291993ea711231279561befda763f",
+      "manifest_json_sha256": "8af9a879621d4bb59148994cddac5b72c0898b2239156bd4d4052176d1f92edd"
+    },
+    "newsboat": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/newsboat.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/newsboat/tests/data",
+      "files": 239,
+      "size_bytes": 210496,
+      "sha256": "e84c724fc5625c32de2e0a498e3392861c8cc128ca8dffbf4ea87f0df3a821d5",
+      "manifest_json_sha256": "f53d43df175d0ef2604600944dbab25a98845ca2f1a6f3a4209670aa1e927ca9"
+    },
+    "taskwarriortui": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/taskwarriortui.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/taskwarriortui/tests/data",
+      "files": 205,
+      "size_bytes": 193183,
+      "sha256": "c4c6f11b317f591b85dd23fc91fc5e68c72f7b1dd64c72a7107bc6d67444ab87",
+      "manifest_json_sha256": "28e8676bcf2d202acae0fd61fbd0e7eacf484870e997ba7f6133dbd9a4f12fe3"
+    },
+    "tig": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/tig.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/tig/tests/data",
+      "files": 195,
+      "size_bytes": 126373,
+      "sha256": "c36036f8f249b4bccaeb9a735a1066bddab4a2b55823b423ee2580186abb08fb",
+      "manifest_json_sha256": "cde282a10b811c282adc7c05b2d067e18c8b8b24317298ca8fcb87d7f98782ab"
+    },
+    "visidata": {
+      "category": "terminal-tui-app",
+      "hf_path": "tests-data/visidata.tar.gz",
+      "extract_to": "tasks/terminal-tui-app/visidata/tests/data",
+      "files": 253,
+      "size_bytes": 281674,
+      "sha256": "90ca71e40ca795b6483f96c0ed03a4b4140c8c0638896ef88489102aa109a3ab",
+      "manifest_json_sha256": "ac0a961948385f85ddae9f5eb26d0bff72880b1f78ec59f26cde5540721a9807"
+    }
+  },
+  "runtime_bundles": {
+    "bentopdf": {
+      "category": "browser-frontend-app",
+      "file": "bentopdf-2.8.10-offline.zip",
+      "hf_path": "runtime-bundles/bentopdf/bentopdf-2.8.10-offline.zip",
+      "target_path": "tasks/browser-frontend-app/bentopdf/solution/bentopdf-2.8.10-offline.zip",
+      "size_bytes": 328010711,
+      "sha256": "e1109e60b0e3437c34aba6e12fd6d50ec03dc60955e97225d952a91b927aaa24"
+    },
+    "grocy": {
+      "category": "fullstack-web-app",
+      "file": "php-runtime-8.5.12.tar.gz",
+      "hf_path": "runtime-bundles/grocy/php-runtime-8.5.12.tar.gz",
+      "target_path": "tasks/fullstack-web-app/grocy/solution/php-runtime-8.5.12.tar.gz",
+      "size_bytes": 40543050,
+      "sha256": "e02628da1e0dc73af60191ee3635b9b67af925b372556777f7a4e65600f36ef6"
+    },
+    "kanboard": {
+      "category": "fullstack-web-app",
+      "file": "php-runtime-8.5.12.tar.gz",
+      "hf_path": "runtime-bundles/kanboard/php-runtime-8.5.12.tar.gz",
+      "target_path": "tasks/fullstack-web-app/kanboard/solution/php-runtime-8.5.12.tar.gz",
+      "size_bytes": 37884811,
+      "sha256": "3dfa20add710834ace2b4305b8d16b8208722b53953a056713957adaeae36bd8"
+    },
+    "newsboat": {
+      "category": "terminal-tui-app",
+      "file": "newsboat-runtime-2.45.tar.gz",
+      "hf_path": "runtime-bundles/newsboat/newsboat-runtime-2.45.tar.gz",
+      "target_path": "tasks/terminal-tui-app/newsboat/solution/newsboat-runtime-2.45.tar.gz",
+      "size_bytes": 18613307,
+      "sha256": "b72a9045b2cb1f8fd107b5acbc96a2fbba5de6250ac18bc17555d3f3be46fcec"
+    },
+    "gnumeric": {
+      "category": "desktop-document-app",
+      "file": "gnumeric-runtime-1.12.62.tar.xz",
+      "hf_path": "runtime-bundles/gnumeric/gnumeric-runtime-1.12.62.tar.xz",
+      "target_path": "tasks/desktop-document-app/gnumeric/solution/gnumeric-runtime-1.12.62.tar.xz",
+      "size_bytes": 14618520,
+      "sha256": "fec5d7ed2f4c075d4e1d361a1235431f8b55663e99ed2edadd8f7e71ece662d4"
+    },
+    "taskwarriortui": {
+      "category": "terminal-tui-app",
+      "file": "taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz",
+      "hf_path": "runtime-bundles/taskwarriortui/taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz",
+      "target_path": "tasks/terminal-tui-app/taskwarriortui/solution/taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz",
+      "size_bytes": 13063904,
+      "sha256": "64f8fce2a3b2a54c42ff65ac8f69a6a3a161ecfff8abb07c18db0069995742f0"
+    },
+    "stackedit": {
+      "category": "browser-frontend-app",
+      "file": "docker-build-layer.tar.gz",
+      "hf_path": "runtime-bundles/stackedit/docker-build-layer.tar.gz",
+      "target_path": "tasks/browser-frontend-app/stackedit/solution/docker-build-layer.tar.gz",
+      "size_bytes": 9204199,
+      "sha256": "f4f33d3882d237583c9929093b641f80f480346bbd387e14063949cc4c1506cf"
+    },
+    "xournal": {
+      "category": "desktop-document-app",
+      "file": "runtime-libraries.tar.gz",
+      "hf_path": "runtime-bundles/xournal/runtime-libraries.tar.gz",
+      "target_path": "tasks/desktop-document-app/xournal/solution/runtime-libraries.tar.gz",
+      "size_bytes": 8342542,
+      "sha256": "81da2382e6d5a0543903150204accd173033071b78f046f00d2afa9eb2d93b37"
+    },
+    "audacity": {
+      "category": "desktop-media-app",
+      "file": "audacity-runtime-2.4.2.tar.gz",
+      "hf_path": "runtime-bundles/audacity/audacity-runtime-2.4.2.tar.gz",
+      "target_path": "tasks/desktop-media-app/audacity/solution/audacity-runtime-2.4.2.tar.gz",
+      "size_bytes": 6005875,
+      "sha256": "b9b3015706ade3f59046adeaeabf88297fc723935595ae571d2a00cfd4aadde6"
+    }
+  },
+  "corresponding_sources": {
+    "bentopdf": [
+      {
+        "file": "bentopdf-2.8.10-source.tar.gz",
+        "hf_path": "corresponding-sources/bentopdf/bentopdf-2.8.10-source.tar.gz",
+        "size_bytes": 151928253,
+        "sha256": "c32ce54d7c116777eab670711df2b1f196a6105d6d9db8f76738b2e4264f3fab"
+      },
+      {
+        "file": "bentopdf-viewer-source-051abe5b72a9.tar.gz",
+        "hf_path": "corresponding-sources/bentopdf/bentopdf-viewer-source-051abe5b72a9.tar.gz",
+        "size_bytes": 139803591,
+        "sha256": "3ddc7b131dbc9795e63fbcdaa7036227f2a83e712760089ff821673cf5b7073b"
+      },
+      {
+        "file": "coherentpdf-2.5.5.tgz",
+        "hf_path": "corresponding-sources/bentopdf/coherentpdf-2.5.5.tgz",
+        "size_bytes": 4385871,
+        "sha256": "5ab11947165b4e19111931f30593528f73253c09732f5f3deb4608fd524574de"
+      }
+    ],
+    "gnumeric": [
+      {
+        "file": "gnumeric-1.12.62.tar.xz",
+        "hf_path": "corresponding-sources/gnumeric/gnumeric-1.12.62.tar.xz",
+        "size_bytes": 18144824,
+        "sha256": "89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631"
+      },
+      {
+        "file": "goffice-0.10.62.tar.xz",
+        "hf_path": "corresponding-sources/gnumeric/goffice-0.10.62.tar.xz",
+        "size_bytes": 2597780,
+        "sha256": "500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3"
+      }
+    ],
+    "audacity": [
+      {
+        "file": "audacity_2.4.2~dfsg0-5.debian.tar.xz",
+        "hf_path": "corresponding-sources/audacity/audacity_2.4.2~dfsg0-5.debian.tar.xz",
+        "size_bytes": 37328,
+        "sha256": "56c179822da5dc64884422bc6df7c5e213d955f1ed18d116226b1836bdc420a3"
+      },
+      {
+        "file": "audacity_2.4.2~dfsg0-5.dsc",
+        "hf_path": "corresponding-sources/audacity/audacity_2.4.2~dfsg0-5.dsc",
+        "size_bytes": 2744,
+        "sha256": "f78ed9377d6347bffc9f41329a2f0d9346a54f1e52b2ee0b48ade3827d400b60"
+      },
+      {
+        "file": "audacity_2.4.2~dfsg0.orig.tar.xz",
+        "hf_path": "corresponding-sources/audacity/audacity_2.4.2~dfsg0.orig.tar.xz",
+        "size_bytes": 42194528,
+        "sha256": "a2325aa94b5f05150e280601ae3a467c63e043b26f08b209df8a756030a9ed14"
+      }
+    ],
+    "xournal": [
+      {
+        "file": "xournal-runtime-libraries-sources.tar",
+        "hf_path": "corresponding-sources/xournal/xournal-runtime-libraries-sources.tar",
+        "size_bytes": 17264640,
+        "sha256": "7348eff9c2775bb91519d4db62e1e27587d532d132771fe15dbfd367ca5cf05b"
+      }
+    ]
+  },
+  "oci_runtimes": {
+    "drawdb": {
+      "category": "browser-frontend-app",
+      "extractor": "drawdb-layer",
+      "registry": "ghcr.io",
+      "repository": "drawdb-io/drawdb",
+      "image_ref": "ghcr.io/drawdb-io/drawdb:v1.8.2",
+      "image_index": "sha256:9e370f4f6facf6da04b2576606fde3c0d2debdd56f479a4b5adb61fc2262fcab",
+      "layer_digest": "sha256:d75037aa1890aa74545341ba64396f618c1fab42641109d31843986c16e618a1",
+      "target_path": "tasks/browser-frontend-app/drawdb/solution/drawdb-1.8.2-dist.tar.gz"
+    },
+    "mealie": {
+      "category": "fullstack-web-app",
+      "extractor": "mealie-relocate",
+      "registry": "ghcr.io",
+      "repository": "mealie-recipes/mealie",
+      "image_ref": "ghcr.io/mealie-recipes/mealie:v3.29.0",
+      "image_index": "sha256:78eb28b8776d0bad40c5e605c72b3f4f5976793e491558c7dcbdfc04c835d4bc",
+      "manifest_digest": "sha256:243e33ea66e71b2094cb1f9c9167af24452405a33fc899a1dc7359dc210506f8",
+      "expected_file_count": 20732,
+      "target_path": "tasks/fullstack-web-app/mealie/solution/mealie-3.29.0-runtime.tar.xz",
+      "expected_content_sha256": "7966ea5acc603242a98862e3836c7bbbf2cb25472d8a49133d3a66fa7375a5cd",
+      "expected_archive_sha256": "c836df36fdebd339b917c98078d49e2ff832185acf404a5eaa4bf8b1286334ef"
+    }
+  }
+}

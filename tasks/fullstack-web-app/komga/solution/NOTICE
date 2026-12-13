@@ -1,0 +1,16 @@
+Komga 1.29.2
+Copyright the Komga contributors.
+Source: https://github.com/gotson/komga/tree/1.29.2
+Release: https://github.com/gotson/komga/releases/tag/1.29.2
+License: MIT; the complete upstream copyright and license are in LICENSE.
+
+The reference installation uses the unmodified official komga-1.29.2.jar,
+fetched and SHA-256 verified at build time by environment/fetch.py from
+SOURCE.json (not committed in Git). The distribution
+retains its bundled libraries and their notices inside the JAR. Third-party
+components retain their respective licenses; Komga's MIT license does not
+replace those notices.
+
+start.sh starts Java with the supplied HOST/PORT, DATA_DIR and TMPDIR, bounded
+logging, no startup library scan and limited management endpoints. It does not
+modify the upstream application. SOURCE.json identifies the verified download.

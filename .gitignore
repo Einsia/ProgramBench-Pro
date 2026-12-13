@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+jobs/
+
+# Externalized assets fetched by tools/fetch_assets.py / environment/fetch.py
+tasks/*/*/tests/data/
+tasks/browser-frontend-app/bentopdf/solution/bentopdf-2.8.10-offline.zip
+tasks/browser-frontend-app/drawdb/solution/drawdb-1.8.2-dist.tar.gz
+tasks/browser-frontend-app/stackedit/solution/docker-build-layer.tar.gz
+tasks/desktop-document-app/gnumeric/solution/gnumeric-runtime-1.12.62.tar.xz
+tasks/desktop-document-app/xournal/solution/runtime-libraries.tar.gz
+tasks/desktop-media-app/audacity/solution/audacity-runtime-2.4.2.tar.gz
+tasks/fullstack-web-app/grocy/solution/php-runtime-8.5.12.tar.gz
+tasks/fullstack-web-app/kanboard/solution/php-runtime-8.5.12.tar.gz
+tasks/fullstack-web-app/mealie/solution/mealie-3.29.0-runtime.tar.xz
+tasks/terminal-tui-app/newsboat/solution/newsboat-runtime-2.45.tar.gz
+tasks/terminal-tui-app/taskwarriortui/solution/taskwarrior-3.3.0-x86_64-linux-gnu.tar.gz
