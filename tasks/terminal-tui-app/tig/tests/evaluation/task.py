@@ -3,6 +3,7 @@ TASK='tig'
 VERSION = '1.0.0'
 REFERENCE='tig 2.6.1'
 SURFACE='terminal'
+REQUIRES_LANDLOCK = True
 RUNTIME='/opt/blackbox/runtime'
 RUNTIME_COMMAND=('python3','-B','-I',RUNTIME+'/broker.py')
 RUNTIME_ARGS=()

@@ -68,7 +68,20 @@ invalidate the run and suppress `reward`. Exit codes match the serial runner:
 
 For **oracle comparison**, install the task's unmodified `solution/solve.sh`
 into an external directory using its build environment, then pass that installed
-directory as `--candidate`. It follows exactly the same parallel path as a
+directory as `--candidate`. Running `solve.sh` inside the task's base image
+works uniformly across all 37 tasks, including tasks whose installer writes to
+`/app/solution` or uses container build tools (`gcc`, `dpkg-deb`):
+
+```sh
+mkdir -p "$RUN_DIR/oracle"
+docker run --rm --network none --user "$(id -u):$(id -g)" \
+  --entrypoint bash \
+  -v "$PWD/$TASK_DIR/solution:/solution:ro" \
+  -v "$RUN_DIR/oracle:/app/solution" \
+  "program-bench-<task>-base:1.0.0" /solution/solve.sh
+```
+
+It follows exactly the same parallel path as a
 model's saved candidate. The original directory is copied before use and is
 never mounted writable or chowned by the runner. `record` runs serially and
 produces the frozen reference bundle. Validate the bundle before placing it in

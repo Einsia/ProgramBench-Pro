@@ -65,7 +65,8 @@ def main():
     if args.action == 'inspect':
         value = {'manifest': manifest, 'sources': source_identity(),
                  'candidate': candidate_identity('/app/solution'),
-                 'truth': tree('/truth', ''), 'durations': meta['record']['durations']}
+                 'truth': tree('/truth', ''), 'durations': meta['record']['durations'],
+                 'landlock_error': getattr(run, 'landlock_error', lambda: None)()}
         write(Path('/result/metadata.json'), value)
         return
     root = Path('/result')

@@ -3,6 +3,7 @@ TASK = 'calcurse'
 VERSION = '1.0.0'
 REFERENCE = 'calcurse 4.8.2'
 SURFACE = 'terminal'
+REQUIRES_LANDLOCK = True
 # The task's black-box runtime (environment/runtime/), installed read-only in the reference and verifier
 # images; the verifier's source identity covers it.
 RUNTIME = '/opt/blackbox/runtime'

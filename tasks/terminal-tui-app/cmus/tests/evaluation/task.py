@@ -2,6 +2,7 @@ TASK='cmus'
 VERSION = '1.0.0'
 REFERENCE='cmus 2.13.0'
 SURFACE='terminal'
+REQUIRES_LANDLOCK = True
 RUNTIME='/opt/blackbox/runtime'
 RUNTIME_COMMAND=('python3','-I',RUNTIME+'/broker.py')
 RUNTIME_ARGS=()

@@ -8,6 +8,7 @@ frozen budget and recorded reference duration.
 """
 import argparse
 from collections import Counter
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -20,9 +21,10 @@ import subprocess
 import sys
 import time
 import traceback
+from evaluation import task as task_config
 from evaluation.task import TASK, RUNTIME
 from evaluation.contract import (VERSION, KIT_VERSION, PROTOCOL, HERE, STATE_ROOT, WORKSPACE_NAME,
-                                 assertions, candidate_identity, digest, result,
+                                 InfrastructureError, assertions, candidate_identity, digest, result,
                                  source_identity, validate_rows, write)
 from evaluation.model_client import PROTOCOLS
 from evaluation.scoring import aggregate
@@ -58,6 +60,21 @@ def clear_workspace(state):
             os.unlink(detached, dir_fd=fd)
     finally:
         os.close(fd)
+
+
+def landlock_error():
+    """Return an error reason if this task requires Landlock and the container lacks ABI >= 1."""
+    if not getattr(task_config, 'REQUIRES_LANDLOCK', False):
+        return None
+    libc = ctypes.CDLL(None, use_errno=True)
+    libc.syscall.restype = ctypes.c_long
+    abi = libc.syscall(444, None, 0, 1)
+    if abi < 1:
+        error = ctypes.get_errno()
+        return (f'Landlock ABI >= 1 is required inside Docker for task {TASK} '
+                f'(syscall 444 returned {abi}, errno={error}: {os.strerror(error)}). '
+                'Use a Linux x86_64 host with Landlock enabled inside Docker.')
+    return None
 
 
 def verify_state_root(path):
@@ -261,7 +278,10 @@ def main(argv=None):
     diagnostic=bool(args.episode)
     try:
         baseline={} if args.manifest_only else {path:tree_integrity(path) for path in (HERE,Path(RUNTIME))}
-        if not args.manifest_only:verify_state_root(args.state_root)
+        if not args.manifest_only:
+            verify_state_root(args.state_root)
+            reason=landlock_error()
+            if reason:raise InfrastructureError(reason)
         manifest=suite.build()
         meta=None
         if args.mode=='compare' and not args.manifest_only:manifest,_,meta=suite.load(args.truth)

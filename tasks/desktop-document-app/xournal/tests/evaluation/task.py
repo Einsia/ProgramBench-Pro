@@ -3,6 +3,7 @@ TASK = 'xournal'
 VERSION = '1.0.0'
 REFERENCE = 'Xournal++ 1.3.8'
 SURFACE = 'desktop'
+REQUIRES_LANDLOCK = True
 RUNTIME = '/opt/blackbox/runtime'
 RUNTIME_COMMAND = ('python3', '-I', '-B', RUNTIME + '/broker.py')
 RUNTIME_ARGS = ()

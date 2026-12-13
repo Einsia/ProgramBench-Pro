@@ -65,4 +65,6 @@ PY
 
 Expected acceptance on a supported host is a passed episode, 4/4 backend assertions, zero model calls and no formal task score (`reward` is `null`). A successful build alone does not establish that the reference application can run. Stop if either Landlock check fails.
 
+For other tasks—especially those whose `solution/solve.sh` writes to `/app/solution` or invokes container build tools instead of honoring `SOLUTION_DIR`—install the oracle inside the task's base image as shown in [the parallel comparison guide](../tools/README.md).
+
 [Back to the run guide](running.md)

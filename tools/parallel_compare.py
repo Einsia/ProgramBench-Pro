@@ -154,6 +154,8 @@ class Coordinator:
         (self.out/'engine').chmod(0o700)
         self.probe('inspect')
         self.metadata = read(self.out/'metadata.json')
+        if self.metadata.get('landlock_error'):
+            raise RuntimeError(self.metadata['landlock_error'])
         if self.metadata['sources'].get('tests/evaluation/scoring.py') != digest((self.out/'engine/scoring.py').read_bytes()):
             raise ValueError('verifier scoring code differs from tools/scoring.py; rebuild the verifier image')
         self.manifest = self.metadata['manifest']

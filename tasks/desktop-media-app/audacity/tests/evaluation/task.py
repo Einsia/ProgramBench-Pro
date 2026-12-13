@@ -3,6 +3,7 @@ TASK = 'audacity'
 VERSION = '1.0.0'
 REFERENCE = 'Audacity 2.4.2'
 SURFACE = 'desktop'
+REQUIRES_LANDLOCK = True
 # The task's black-box runtime (environment/runtime/), installed read-only in the
 # reference and verifier images; the verifier's source identity covers it.
 RUNTIME = '/opt/blackbox/runtime'

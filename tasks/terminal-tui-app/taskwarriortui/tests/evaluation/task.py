@@ -3,6 +3,7 @@ TASK = 'taskwarriortui'
 VERSION = '1.0.0'
 REFERENCE = 'taskwarrior-tui 0.27.0 (Taskwarrior 3.3.0)'
 SURFACE = 'terminal'
+REQUIRES_LANDLOCK = True
 # The task's black-box runtime (environment/runtime/), installed read-only in the reference and verifier
 # images; the verifier's source identity covers it.
 RUNTIME = '/opt/blackbox/runtime'

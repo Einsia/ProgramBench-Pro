@@ -3,6 +3,7 @@ TASK = 'joplin'
 VERSION = '1.0.0'
 REFERENCE = 'Joplin 3.7.21'
 SURFACE = 'desktop'
+REQUIRES_LANDLOCK = True
 # The task's black-box runtime (environment/runtime/), installed read-only in the
 # reference and verifier images; the verifier's source identity covers it.
 RUNTIME = '/opt/blackbox/runtime'
