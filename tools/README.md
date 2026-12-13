@@ -98,11 +98,30 @@ runner does not pick the best result across recovery attempts.
 With Harbor 0.24.0 installed, add this repository's `tools/` to `PYTHONPATH` and
 use `harbor_parallel_verifier:ParallelVerifier` as the verifier `import_path`.
 Its kwargs are `task_root`, `image`, `api_key_file`, `base_url`, and
-`parallelism` (1, 2 or 4), plus optional `data_reserve_gib` (default `0`,
-disabled). Model defaults remain `kimi-k3/high/openai-chat`.
+`parallelism` (1, 2 or 4), plus optional `model`, `effort`, `protocol`, and
+`data_reserve_gib` (default `0`, disabled). Model defaults remain
+`kimi-k3/high/openai-chat`.
 It reads Harbor's collected `artifacts/app/solution`, keeps the original Harbor
 verification deadline across recovery attempts, and returns the full episode
 score through Harbor's `VerifierResult`.
+
+```sh
+PYTHONPATH="$PWD/tools" harbor run \
+  --path "$TASK_DIR" \
+  --agent codex \
+  --model openai/gpt-6.1-sol \
+  --effort high \
+  --ak version=0.162.1 \
+  --ak disable_web_search=true \
+  --allow-agent-host api.openai.com \
+  --verifier harbor_parallel_verifier:ParallelVerifier \
+  --verifier-kwarg "task_root=$PWD/$TASK_DIR" \
+  --verifier-kwarg "image=program-bench-micro-verifier:1.0.0" \
+  --verifier-kwarg "api_key_file=$KEY_FILE" \
+  --verifier-kwarg "base_url=$EVAL_BASE_URL" \
+  --verifier-kwarg parallelism=2 \
+  --jobs-dir "$RUN_DIR/jobs"
+```
 
 Each lane preserves the task's container security settings and the CPU/memory
 limits from `task.toml`. Size fleet admission by the sum of episode lanes as

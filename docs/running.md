@@ -103,6 +103,72 @@ The bridge appends `/chat/completions` to `EVAL_BASE_URL`. It requires HTTPS and
 
 Use `kimi-k3` / `high` for the paper's frontend verifier configuration. Changing the frontend verifier can change scores; report its model, effort, and protocol. The bridge exits after 172,800 idle seconds by default. Increase `--idle-timeout` if the gap before its first request, including solving and preceding program episodes, could exceed that limit.
 
+## Run an evaluation with Harbor
+
+Install Harbor 0.24.0 (`pip install 'harbor==0.24.0'`), build the task images above, and prepare `KEY_FILE` and `EVAL_BASE_URL` outside the checkout.
+
+Every task's `task.toml` enforces `network_mode = "no-network"` for the solving container and collects `/app/solution` on completion. When launching `harbor run`, include three flags:
+
+- `--allow-agent-host <host>`: allows the solving container's Harbor egress sidecar to reach only your model API hostname (for example `api.openai.com`, `api.anthropic.com`, or your custom gateway host). Without it, the agent cannot reach the API.
+- `--ak version=<cli-version>`: matches the preinstalled CLI (`0.162.1` for `codex`, `2.1.296` for `claude-code`) so Harbor skips installing inside the offline container.
+- `--ak disable_web_search=true`: disables CLI/provider web search to preserve the offline boundary.
+
+### Codex with `ParallelVerifier` (recommended)
+
+`ParallelVerifier` starts and cleans up its own verifier bridges per lane, so you do not need to run `bridge.py` manually. Each invocation targets a single task (`task_root` and `image` are per-task):
+
+```bash
+export OPENAI_API_KEY=...
+# Optional: for a custom OpenAI-compatible endpoint, set OPENAI_BASE_URL
+# (or pass --ak config=/path/to/config.toml) and update --allow-agent-host.
+# export OPENAI_BASE_URL=https://your-gateway.example/v1
+
+PYTHONPATH="$PWD/tools" harbor run \
+  --path "$TASK_DIR" \
+  --agent codex \
+  --model openai/gpt-6.1-sol \
+  --effort high \
+  --ak version=0.162.1 \
+  --ak disable_web_search=true \
+  --allow-agent-host api.openai.com \
+  --verifier harbor_parallel_verifier:ParallelVerifier \
+  --verifier-kwarg "task_root=$PWD/$TASK_DIR" \
+  --verifier-kwarg "image=program-bench-micro-verifier:1.0.0" \
+  --verifier-kwarg "api_key_file=$KEY_FILE" \
+  --verifier-kwarg "base_url=$EVAL_BASE_URL" \
+  --verifier-kwarg parallelism=2 \
+  --verifier-kwarg model=kimi-k3 \
+  --verifier-kwarg effort=high \
+  --verifier-kwarg protocol=openai-chat \
+  --jobs-dir "$RUN_DIR/jobs"
+```
+
+### Claude Code with the default task verifier
+
+Start `bridge.py` and export `<TASK>_MODEL_RPC_STORAGE="$MODEL_RPC_DIR"` in the launch shell as shown in [Frontend verifier](#frontend-verifier) above (or swap in the `--verifier harbor_parallel_verifier:ParallelVerifier` flags from the Codex example):
+
+```bash
+export ANTHROPIC_API_KEY=...
+# Optional: for a custom Anthropic-compatible gateway, set ANTHROPIC_BASE_URL,
+# update --allow-agent-host, and pass the gateway's exact model ID to --model
+# (Harbor forwards --model verbatim when ANTHROPIC_BASE_URL is set).
+# export ANTHROPIC_BASE_URL=https://your-gateway.example
+
+harbor run \
+  --path "$TASK_DIR" \
+  --agent claude-code \
+  --model anthropic/claude-sonnet-5-5 \
+  --effort max \
+  --ak version=2.1.296 \
+  --ak disable_web_search=true \
+  --allow-agent-host api.anthropic.com \
+  --jobs-dir "$RUN_DIR/jobs"
+```
+
+### Multi-task or two-stage runs
+
+To separate solving from grading (or run several tasks before grading), pass `--disable-verification` to `harbor run`. Harbor still collects each trial's `artifacts/app/solution`, which you can then grade with [`tools/parallel_compare.py`](../tools/README.md).
+
 ## Aggregate results
 
 The task scorer reports `episode_passed`, `episode_total`, `episode_rate`, and a six-decimal `reward` in `verifier/summary.json`. The overall score is 100 times the mean of the 37 task episode pass rates.
