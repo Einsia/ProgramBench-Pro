@@ -34,6 +34,10 @@ test ! -L /app/candidate-state
 mkdir -p /app/candidate-state
 chown -h root:root /app/candidate-state
 chmod 711 /app/candidate-state
+test ! -L /exchange
+mkdir -p /exchange
+chown -h root:root /exchange
+chmod 755 /exchange
 # Driver temporary state is separate from the initially empty application state.
 export TMPDIR=/tmp/verifier
 # Chromium children may drop DAC capabilities. Use a root-owned private directory

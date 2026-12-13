@@ -3,8 +3,9 @@ FROM ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f57
 ARG DEBIAN_FRONTEND=noninteractive
 # The package index is the Ubuntu snapshot of the recorded build, so the pinned git stays installable after later
 # security updates and every other package keeps its recorded version.
-RUN apt-get update --snapshot 20261101T084000Z && apt-get install -y --no-install-recommends \
-    python3 python3-venv python3-pip ca-certificates tini \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && \
+    apt-get update --snapshot 20261101T084000Z && apt-get install -y --no-install-recommends --snapshot 20261101T084000Z \
+    python3 python3-venv python3-pip tini \
     locales ncurses-term coreutils util-linux bash \
     git=1:2.43.0-1ubuntu7.4 && \
     rm -rf /var/lib/apt/lists/*
